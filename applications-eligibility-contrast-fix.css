@@ -1,0 +1,63 @@
+/* Applications eligibility hard override — loaded last to defeat older global theme rules. */
+body:has(.application-workspace), .application-workspace { background:#f5f7fc!important; color:#17243d!important; }
+.application-workspace, .application-workspace * { text-shadow:none!important; }
+.application-workspace .page-head h1,
+.application-workspace .page-head h2,
+.application-workspace .application-context strong,
+.application-workspace .application-context small,
+.application-workspace .summary-tab span,
+.application-workspace .summary-tab strong,
+.application-workspace .application-tab,
+.application-workspace .context-status span,
+.application-workspace .context-status b { color:inherit!important; }
+.application-workspace .page-head h1 { color:#152b49!important; }
+.application-workspace .page-head p { color:#61728b!important; }
+.application-workspace .dc-export-bar button,
+.application-workspace .head-actions button { color:#243957!important; background:#fff!important; border:1px solid #d7e1ef!important; }
+.application-workspace .head-actions #newApplicationBtn { color:#fff!important; background:#536dfe!important; border-color:#536dfe!important; }
+.application-workspace .head-actions #refreshBtn { color:#fff!important; background:#536dfe!important; border-color:#536dfe!important; }
+.application-workspace .summary-tab { background:#fff!important; border:1px solid #dce5f0!important; }
+.application-workspace .summary-tab span { color:#61728b!important; }
+.application-workspace .summary-tab strong { color:#152b49!important; }
+.application-workspace .summary-tab.active { background:#f1f4ff!important; border-color:#aab8ff!important; }
+.application-workspace .summary-tab.active strong { color:#354fd0!important; }
+.application-workspace .application-context { background:#fff!important; color:#172d4d!important; }
+.application-workspace .application-context strong { color:#172d4d!important; }
+.application-workspace .application-context small { color:#62738c!important; }
+.application-workspace .context-status span { color:#64748b!important; }
+.application-workspace .context-status b { color:#087c5c!important; background:#edf9f2!important; }
+.application-workspace .application-tabs { background:#fff!important; }
+.application-workspace .application-tab { color:#344866!important; }
+.application-workspace .application-tab.active { color:#354fd0!important; background:#f4f6ff!important; }
+.application-view:has(.eligibility-360) { display:block!important; background:transparent!important; color:#203653!important; }
+.eligibility-360 { color:#203653!important; background:transparent!important; }
+.eligibility-360 h2,.eligibility-360 h3,.eligibility-360 strong,.eligibility-360 b { color:#1b3455!important; }
+.eligibility-360 p,.eligibility-360 small,.eligibility-360 span { color:#5e718a!important; }
+.eligibility-360 .el-head-row h2 { color:#152b49!important; font-size:21px!important; }
+.eligibility-360 .el-head-row p { color:#687b95!important; }
+.eligibility-360 .el-status { color:#2458a6!important; background:#eef5ff!important; border:1px solid #d5e4ff!important; padding:6px 10px!important; border-radius:7px!important; font-size:11px!important; font-weight:800!important; }
+.eligibility-360 .el-grid-top { grid-template-columns:minmax(250px,1.05fr) minmax(300px,1.25fr) minmax(260px,.95fr)!important; }
+.eligibility-360 .el-grid-mid { grid-template-columns:repeat(4,minmax(0,1fr))!important; }
+.eligibility-360 .el-panel { background:#fff!important; color:#203653!important; border:1px solid #dce5f0!important; border-radius:12px!important; box-shadow:0 3px 12px rgba(20,42,75,.045)!important; padding:15px!important; min-width:0!important; }
+.eligibility-360 .el-head h3 { color:#1b3455!important; font-size:12px!important; }
+.eligibility-360 .el-head>span { color:#657891!important; }
+.eligibility-360 .el-summary>div { color:#64748b!important; border-bottom:1px solid #edf1f6!important; }
+.eligibility-360 .el-summary b { color:#203956!important; opacity:1!important; font-weight:750!important; }
+.eligibility-360 .el-factor-chart span,.eligibility-360 .el-factor-chart b { color:#203956!important; }
+.eligibility-360 .el-factor-chart i { background:#e9eef6!important; }
+.eligibility-360 .el-factor-chart i em { background:#536dfe!important; }
+.eligibility-360 .el-offer { background:#f7f9ff!important; border:1px solid #e0e6f5!important; border-radius:9px!important; }
+.eligibility-360 .el-offer span { color:#61748d!important; }
+.eligibility-360 .el-offer b { color:#203956!important; }
+.eligibility-360 .el-offer .good-text { color:#4054d6!important; }
+.eligibility-360 .el-two-col span,.eligibility-360 .el-risk span { color:#64748b!important; }
+.eligibility-360 .el-two-col b,.eligibility-360 .el-risk b { color:#203956!important; opacity:1!important; }
+.eligibility-360 .el-docs div { color:#405773!important; border-bottom:1px solid #edf1f6!important; }
+.eligibility-360 .el-docs b { color:#087c5c!important; }
+.eligibility-360 .el-step strong { color:#405773!important; }
+.eligibility-360 .el-step small { color:#718198!important; }
+.eligibility-360 .el-step i { background:#edf0ff!important; color:#4054d6!important; }
+.eligibility-360 .el-step.done i { background:#536dfe!important; color:#fff!important; }
+.eligibility-360 .el-source { color:#64748b!important; }
+@media(max-width:1250px){.eligibility-360 .el-grid-top{grid-template-columns:repeat(2,minmax(0,1fr))!important}.eligibility-360 .el-grid-mid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){.eligibility-360 .el-grid-top,.eligibility-360 .el-grid-mid{grid-template-columns:1fr!important}.eligibility-360 .el-process{grid-template-columns:repeat(2,minmax(0,1fr))!important}.application-workspace .page-head{align-items:flex-start!important}}
