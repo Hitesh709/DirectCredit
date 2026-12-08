@@ -1,0 +1,60 @@
+/* Applications page visual repair — readable type, balanced cards and responsive header */
+html,body{max-width:100%;overflow-x:hidden!important}
+.content.application-workspace{width:100%;max-width:100%;padding:18px 22px 28px!important}
+.application-workspace .dc-export-bar{position:static!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;width:100%!important;margin:0 0 10px!important;z-index:2!important}
+.application-workspace .dc-export-bar button{height:36px!important;padding:0 14px!important;font-size:12px!important;white-space:nowrap!important}
+.application-workspace .page-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;flex-wrap:wrap!important;margin:0 0 14px!important}
+.application-workspace .page-head h1{font-size:26px!important;line-height:1.2!important;color:#142743!important}
+.application-workspace .page-head p{font-size:13px!important;color:#61728b!important}
+.application-workspace .head-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+.application-workspace .head-actions button{min-height:38px!important;font-size:12px!important;padding:9px 15px!important}
+.application-workspace .application-summary-tabs{gap:8px!important;margin-bottom:12px!important}
+.application-workspace .summary-tab{min-height:62px!important;padding:10px 12px!important}
+.application-workspace .summary-tab span{font-size:11px!important;color:#60718a!important}
+.application-workspace .summary-tab strong{font-size:17px!important;line-height:1.25!important;color:#152b4b!important}
+.application-workspace .application-context{min-height:58px!important;padding:11px 14px!important;background:#fff!important}
+.application-workspace .application-context strong{font-size:14px!important;line-height:1.35!important;color:#172d4d!important}
+.application-workspace .application-context small{font-size:11px!important;line-height:1.4!important;color:#62738c!important}
+.application-workspace .context-status span{font-size:10px!important;color:#64748b!important}
+.application-workspace .context-status b{font-size:10px!important}
+.application-workspace .application-tab{min-height:46px!important;font-size:12px!important}
+.application-workspace .application-view{min-width:0!important}
+.application-view:has(.eligibility-360){display:block!important;min-height:0!important}
+.eligibility-360{display:grid!important;gap:12px!important;min-width:0!important;color:#203653!important}
+.eligibility-360 .el-head-row{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;padding:4px 2px 2px!important}
+.eligibility-360 .el-head-row h2{margin:0!important;font-size:21px!important;line-height:1.3!important;color:#152b49!important}
+.eligibility-360 .el-head-row p{margin:5px 0 0!important;font-size:12px!important;line-height:1.5!important;color:#687b95!important}
+.eligibility-360 .el-status{display:inline-flex!important;align-items:center!important;padding:6px 10px!important;border-radius:7px!important;background:#eef5ff!important;color:#2458a6!important;font-size:11px!important;font-weight:800!important}
+.eligibility-360 .el-grid-top{display:grid!important;grid-template-columns:minmax(250px,1.05fr) minmax(300px,1.25fr) minmax(260px,.95fr)!important;gap:12px!important;margin:0!important}
+.eligibility-360 .el-grid-mid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;margin:0!important}
+.eligibility-360 .el-panel{min-width:0!important;padding:15px!important;border:1px solid #dce5f0!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 12px rgba(20,42,75,.045)!important}
+.eligibility-360 .el-head{margin-bottom:12px!important;align-items:center!important}
+.eligibility-360 .el-head h3{font-size:12px!important;line-height:1.35!important;letter-spacing:.25px!important;color:#1b3455!important}
+.eligibility-360 .el-head>span{font-size:10px!important;color:#657891!important}
+.eligibility-360 .el-summary{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+.eligibility-360 .el-summary>div{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;padding:6px 0!important;border-bottom:1px solid #edf1f6!important;color:#64748b!important;font-size:11px!important;line-height:1.4!important}
+.eligibility-360 .el-summary b{max-width:58%!important;text-align:right!important;color:#203956!important;font-size:11px!important;font-weight:750!important;overflow-wrap:anywhere!important}
+.eligibility-360 .el-factor-chart{gap:11px!important}
+.eligibility-360 .el-factor-chart span{width:auto!important;max-width:70%!important;font-size:10px!important;color:#5e718a!important}
+.eligibility-360 .el-factor-chart b{font-size:10px!important;color:#203956!important}
+.eligibility-360 .el-factor-chart i{height:7px!important;margin-top:5px!important}
+.eligibility-360 .el-offer{padding:11px!important}
+.eligibility-360 .el-offer div{padding:8px 0!important;font-size:10px!important;line-height:1.4!important}
+.eligibility-360 .el-offer span{color:#61748d!important}
+.eligibility-360 .el-offer b{font-size:10px!important;color:#203956!important;text-align:right!important}
+.eligibility-360 .el-two-col>div{padding:9px 5px!important}
+.eligibility-360 .el-two-col span,.eligibility-360 .el-risk span{font-size:10px!important;color:#64748b!important;line-height:1.4!important}
+.eligibility-360 .el-two-col b,.eligibility-360 .el-risk b{font-size:11px!important;color:#203956!important;line-height:1.4!important}
+.eligibility-360 .el-docs div{padding:9px 0!important;font-size:10px!important;line-height:1.4!important;color:#405773!important}
+.eligibility-360 .el-docs b{font-size:9px!important;padding:4px 7px!important}
+.eligibility-360 .el-risk div{padding:9px 0!important;font-size:10px!important}
+.eligibility-360 .el-tracker{margin:0!important}
+.eligibility-360 .el-process{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;padding:10px 0 4px!important}
+.eligibility-360 .el-step strong{font-size:10px!important;line-height:1.35!important;color:#405773!important}
+.eligibility-360 .el-step small{font-size:9px!important;color:#718198!important;line-height:1.35!important}
+.eligibility-360 .el-source{font-size:10px!important;line-height:1.5!important;color:#64748b!important}
+.eligibility-360 .live-micro-grid{display:none!important}
+.eligibility-360 .el-summary b,.eligibility-360 .el-two-col b,.eligibility-360 .el-risk b{opacity:1!important}
+@media(max-width:1250px){.eligibility-360 .el-grid-top{grid-template-columns:repeat(2,minmax(0,1fr))!important}.eligibility-360 .el-grid-mid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){.content.application-workspace{padding:12px!important}.application-workspace .page-head{align-items:flex-start!important}.application-workspace .application-summary-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.eligibility-360 .el-grid-top,.eligibility-360 .el-grid-mid{grid-template-columns:1fr!important}.eligibility-360 .el-process{grid-template-columns:repeat(2,minmax(0,1fr))!important}.eligibility-360 .el-summary>div{gap:8px!important}}
+@media print{.application-workspace .dc-export-bar{display:none!important}}
