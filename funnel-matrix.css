@@ -216,3 +216,33 @@ body:has(.funnel-workspace){background:#f4f7fb!important;color:#17263b!important
  .funnel-workspace .lp-kpi,.funnel-workspace .fm-user-kpi,.funnel-workspace .slab-kpi{height:80px!important;min-height:80px!important;max-height:80px!important}
  .funnel-workspace .lp-bottom{grid-template-columns:1fr!important}
 }
+
+
+/* Final contrast override: keep text readable even when child elements carry inline/link styles */
+.funnel-workspace #registrationUsers table th,
+.funnel-workspace #registrationUsers table th *,
+.funnel-workspace #registrationUsers table thead th{color:#475569!important}
+.funnel-workspace #registrationUsers table td,
+.funnel-workspace #registrationUsers table td *,
+.funnel-workspace #registrationUsers table td a,
+.funnel-workspace #registrationUsers table td span,
+.funnel-workspace #registrationUsers table td strong{color:#24364f!important;opacity:1!important;text-shadow:none!important}
+.funnel-workspace #registrationUsers table td:first-child,
+.funnel-workspace #registrationUsers table td:first-child *,
+.funnel-workspace #registrationUsers table td:nth-child(3),
+.funnel-workspace #registrationUsers table td:nth-child(3) *{color:#24364f!important;font-weight:650!important}
+.funnel-workspace #repayment table th,.funnel-workspace #repayment table th *,
+.funnel-workspace #disbursementMatrix table th,.funnel-workspace #disbursementMatrix table th *,
+.funnel-workspace #calendar table th,.funnel-workspace #calendar table th *,
+.funnel-workspace #pipeline table th,.funnel-workspace #pipeline table th *{color:#475569!important}
+.funnel-workspace #repayment table td,.funnel-workspace #repayment table td *,
+.funnel-workspace #disbursementMatrix table td,.funnel-workspace #disbursementMatrix table td *,
+.funnel-workspace #calendar table td,.funnel-workspace #calendar table td *,
+.funnel-workspace #pipeline table td,.funnel-workspace #pipeline table td *{color:#24364f!important;opacity:1!important;text-shadow:none!important}
+.funnel-workspace #repayment table td .paid,.funnel-workspace #repayment table td .repaid,
+.funnel-workspace #disbursementMatrix table td .paid{color:#087c5c!important}
+.funnel-workspace #repayment table td .overdue,.funnel-workspace #repayment table td .late{color:#c62836!important}
+.funnel-workspace #registrationUsers .fm-user-kpi,
+.funnel-workspace #registrationUsers .fm-user-kpi *{color:#17263b!important;opacity:1!important}
+.funnel-workspace #registrationUsers .fm-user-kpi small,
+.funnel-workspace #registrationUsers .fm-user-kpi span{color:#64748b!important}
