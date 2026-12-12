@@ -328,20 +328,7 @@ async function login(e){
   document.getElementById('access').classList.add('hidden');document.getElementById('app').classList.remove('hidden');go('dashboard');
  }catch(e){sessionStorage.removeItem(TOKEN);sessionStorage.removeItem(CID);msg('accessMsg','OTP sign-in could not finish: '+e.message,true)}
 }
-async function signup(){
- const name=document.getElementById('signupName').value.trim(),mobile=document.getElementById('signupMobile').value.replace(/\D/g,'').slice(0,10);
- const password=document.getElementById('signupPassword').value,confirm=document.getElementById('signupPasswordConfirm').value;
- if(name.length<2||mobile.length!==10){msg('accessMsg','Enter a valid name and 10-digit mobile number.',true);return}
- if(password.length<10){msg('accessMsg','Use a password with at least 10 characters.',true);return}
- if(password!==confirm){msg('accessMsg','Passwords do not match.',true);return}
- try{
-  const x=await api('/auth/customer-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,mobile,password})});
-  sessionStorage.setItem(TOKEN,x.access_token);sessionStorage.setItem(CID,String(x.customer.id));sessionStorage.setItem('mobile_otp_verified','false');
-  await load();
-  document.getElementById('access').classList.add('hidden');document.getElementById('app').classList.remove('hidden');go('dashboard');
- }catch(e){sessionStorage.removeItem(TOKEN);sessionStorage.removeItem(CID);msg('accessMsg','Account created, but dashboard could not load: '+e.message,true)}
-}
 function logout(){sessionStorage.removeItem(TOKEN);sessionStorage.removeItem(CID);sessionStorage.removeItem('mobile_otp_verified');location.reload()}
 document.addEventListener('click',e=>{const n=e.target.closest('.nav');if(n)go(n.dataset.page);const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
-document.getElementById('loginForm').addEventListener('submit',login);document.getElementById('requestOtp').onclick=requestLoginOtp;document.getElementById('signupBtn').onclick=signup;document.getElementById('signupToggle').onclick=()=>document.getElementById('signup').classList.toggle('hidden');document.getElementById('logout').onclick=logout;document.getElementById('print').onclick=()=>window.print();document.getElementById('applyBtn').onclick=apply;document.getElementById('wNext').onclick=nextWizard;document.getElementById('wBack').onclick=()=>{if(wi>0){wi--;drawWizard()}};document.getElementById('refreshApps').onclick=loadApps;
+document.getElementById('loginForm').addEventListener('submit',login);document.getElementById('requestOtp').onclick=requestLoginOtp;document.getElementById('logout').onclick=logout;document.getElementById('print').onclick=()=>window.print();document.getElementById('applyBtn').onclick=apply;document.getElementById('wNext').onclick=nextWizard;document.getElementById('wBack').onclick=()=>{if(wi>0){wi--;drawWizard()}};document.getElementById('refreshApps').onclick=loadApps;
 (async()=>{const id=sessionStorage.getItem(CID),t=sessionStorage.getItem(TOKEN);if(id&&t)try{document.getElementById('access').classList.add('hidden');document.getElementById('app').classList.remove('hidden');await load()}catch(e){logout()}})();
