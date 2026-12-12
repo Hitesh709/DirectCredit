@@ -39,11 +39,12 @@
 
   function run() {
     if (!document.body) return;
-    var nodes = document.body.querySelectorAll('*');
+    // Modals are sometimes appended straight to <html>, so scan the whole document.
+    var nodes = document.documentElement.querySelectorAll('*');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.namespaceURI !== XHTML) continue;
-      if (el === document.body) continue;
+      if (el === document.body || el === document.documentElement) continue;
       var hasText = false;
       for (var j = 0; j < el.childNodes.length; j++) {
         var n = el.childNodes[j];

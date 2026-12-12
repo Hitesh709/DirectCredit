@@ -38,10 +38,19 @@ const chunk = (arr, n = 6) => {
 // specificity without changing which elements match.
 const qualify = (s) => {
   if (/^html\b/.test(s)) return s;
-  if (/^body\b/.test(s)) return 'html:root ' + s;
-  return 'html:root body ' + s;
+  return 'html:root ' + s;
 };
 const chunkQ = (arr, n = 6) => chunk(arr.map(qualify), n);
+
+// Big selector lists can exceed the browser's per-rule limit, and one bad
+// selector would drop the whole rule. Emit many small rules instead.
+const ruleBlock = (arr, decls, per = 30) => {
+  const out = [];
+  for (let i = 0; i < arr.length; i += per) {
+    out.push(arr.slice(i, i + per).map(qualify).join(',\n') + '{' + decls + '}');
+  }
+  return out.join('\n');
+};
 
 const css = `/* DirectCredit Premium Dark theme
    Refined premium-dark palette layered on top of the legacy stylesheets.
@@ -131,21 +140,13 @@ a:hover{color:#b6d6ff}
 }
 
 /* ---------- legacy light surfaces -> dark panels ---------- */
-${chunkQ(surface)}{
-  background:var(--dc-panel)!important;
-  border-color:var(--dc-line)!important;
-  color:var(--dc-text);
-}
+${ruleBlock(surface, 'background:var(--dc-panel)!important;border-color:var(--dc-line)!important;color:var(--dc-text);', 30)}
 
 /* ---------- legacy dark text -> light text ---------- */
-${chunkQ(text)}{
-  color:var(--dc-text)!important;
-}
+${ruleBlock(text, 'color:var(--dc-text)!important;', 30)}
 
 /* ---------- legacy light borders -> dark borders ---------- */
-${chunkQ(border)}{
-  border-color:var(--dc-line)!important;
-}
+${ruleBlock(border, 'border-color:var(--dc-line)!important;', 30)}
 
 /* ---------- shell ---------- */
 .sidebar{
@@ -289,6 +290,71 @@ html:root body .slab-kpi.dark,html:root body .dm-kpi.dark,html:root body .rm-kpi
   border:1px solid var(--dc-line)!important;
   border-radius:14px!important;
   box-shadow:0 10px 28px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.04)!important;
+}
+
+/* ---------- modals & overlays (some are appended to <html>, not <body>) ---------- */
+html:root .dcdeep,html:root .dc-deep,html:root #dcDeepModal,html:root #dcDrillModal,html:root .dc-drill-overlay{
+  background:rgba(4,9,18,.72)!important;
+  backdrop-filter:blur(4px);
+}
+html:root .dcdeep-dialog,html:root .dc-drill-card,html:root .new-application-dialog{
+  background:var(--dc-panel)!important;
+  border:1px solid var(--dc-line-strong)!important;
+  border-radius:16px!important;
+  box-shadow:0 30px 80px rgba(0,0,0,.55)!important;
+  color:var(--dc-text)!important;
+}
+html:root .dcdeep-head,html:root .dc-drill-head,html:root .new-application-header{
+  background:var(--dc-panel-2)!important;
+  border-bottom:1px solid var(--dc-line)!important;
+}
+html:root .dcdeep-body,html:root .dc-drill-body{
+  max-height:calc(100vh - 150px)!important;
+  overflow:auto!important;
+  background:transparent!important;
+}
+/* new-application journey: keep header fixed and let the long form scroll */
+html:root .new-application-dialog{
+  max-height:calc(100vh - 36px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+html:root .new-application-dialog>.new-application-header{flex:0 0 auto!important}
+html:root .new-application-dialog>form{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
+html:root .dcdeep-dialog,html:root .dc-drill-card{
+  max-height:calc(100vh - 48px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+html:root .dcdeep-tabs,html:root .dcdeep-card,html:root .dcdeep-highlight{
+  background:var(--dc-panel-2)!important;
+  border-color:var(--dc-line)!important;
+}
+html:root .dcdeep-btn,html:root .dc-deep-btn,html:root .new-application-cancel,html:root .new-application-submit{
+  background:#0f2137!important;
+  color:var(--dc-text)!important;
+  border:1px solid var(--dc-line-strong)!important;
+  border-radius:9px!important;
+}
+html:root .dcdeep-table,html:root .dc-drill-table,html:root .new-application-fields input,html:root .new-application-fields select{
+  background:transparent!important;
+  color:var(--dc-text)!important;
+  border-color:var(--dc-line)!important;
+}
+html:root .dcdeep-table th,html:root .dc-drill-table th,html:root .new-application-fields label{
+  background:rgba(255,255,255,.03)!important;
+  color:#a9bedc!important;
+  border-color:var(--dc-line)!important;
+}
+html:root .dcdeep-table td,html:root .dc-drill-table td{color:var(--dc-text)!important;border-color:var(--dc-line)!important}
+html:root .dc-drill-close,html:root .new-application-close{
+  background:#0f2137!important;color:var(--dc-text)!important;border:1px solid var(--dc-line-strong)!important;
 }
 
 /* ---------- misc ---------- */
