@@ -43,3 +43,54 @@ html,body{height:auto!important;min-height:0!important;overflow:visible!importan
 @media(max-width:1000px){.content{padding:10px 12px}.application-tabs.fm-tabs{grid-template-columns:repeat(3,1fr)}.fm-user-kpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){html,body{overflow:visible!important}.content{height:auto!important;min-height:0!important;padding:10px}.page-head{flex-direction:column}.application-tabs.fm-tabs{grid-template-columns:repeat(2,1fr)}.fm-user-kpis{grid-template-columns:1fr}.fm-context .context-status{display:none}.fm-content{overflow:visible!important}.fm-view{overflow:visible!important}}
 @media print{html,body{height:auto;overflow:visible}.head-actions,.application-tabs,.fm-context{display:none}.content{height:auto;min-height:0;padding:0;overflow:visible}.fm-content,.fm-view{overflow:visible;height:auto}.fm-content .fm-view>div{max-height:none;overflow:visible}}
+
+
+/* Funnel & Matrix — final readability and layout correction */
+body:has(.funnel-workspace){background:#f4f7fb!important;color:#17263b!important}
+.content.funnel-workspace{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;max-width:none!important;padding:18px 20px 28px!important;background:#f4f7fb!important;color:#17263b!important}
+.funnel-workspace .page-head{align-items:center!important;margin:0!important;padding:2px 0 8px!important}
+.funnel-workspace .page-head h1{font-size:26px!important;font-weight:800!important;color:#14243a!important}
+.funnel-workspace .page-head p{font-size:12px!important;color:#64748b!important}
+.funnel-workspace .head-actions button{min-height:38px!important;background:#0f9f78!important;border:1px solid #0f9f78!important;color:#fff!important;border-radius:9px!important;padding:0 16px!important;font-size:12px!important;font-weight:800!important}
+.funnel-workspace .fm-tabs.application-tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important;padding:6px!important;margin:0!important;border:1px solid #dfe7f0!important;border-radius:12px!important;background:#fff!important;box-shadow:0 2px 8px rgba(20,36,58,.04)!important}
+.funnel-workspace .fm-tabs .fm-tab,
+.funnel-workspace .fm-tabs .application-tab{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:42px!important;height:auto!important;padding:9px 8px!important;border:1px solid #e3eaf2!important;border-radius:8px!important;background:#f8fafc!important;color:#34465f!important;font-family:inherit!important;font-size:11px!important;font-weight:800!important;line-height:1.25!important;white-space:normal!important;opacity:1!important;text-shadow:none!important}
+.funnel-workspace .fm-tabs .fm-tab:hover{background:#eef5ff!important;border-color:#b8cbed!important;color:#174ea6!important}
+.funnel-workspace .fm-tabs .fm-tab.active{background:#eaf2ff!important;border:1px solid #8eb5f2!important;border-bottom:3px solid #2563eb!important;color:#174ea6!important;box-shadow:none!important}
+.funnel-workspace .fm-context.application-context{display:flex!important;align-items:center!important;gap:12px!important;min-height:62px!important;margin:0!important;padding:12px 14px!important;border:1px solid #dfe7f0!important;border-radius:12px!important;background:#fff!important;box-shadow:0 2px 8px rgba(20,36,58,.035)!important;color:#17263b!important}
+.funnel-workspace .fm-context .context-avatar{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:10px!important;background:#14243a!important;color:#fff!important;font-size:12px!important;font-weight:900!important}
+.funnel-workspace .fm-context strong{display:block!important;color:#17263b!important;font-size:13px!important;font-weight:800!important}
+.funnel-workspace .fm-context small{display:block!important;margin-top:3px!important;color:#64748b!important;font-size:11px!important}
+.funnel-workspace .fm-context .context-status{display:flex!important;flex-direction:column!important;gap:3px!important;margin-left:auto!important;text-align:right!important}
+.funnel-workspace .fm-context .context-status span{color:#64748b!important;font-size:10px!important}
+.funnel-workspace .fm-context .context-status b{color:#087c5c!important;font-size:11px!important;font-weight:800!important}
+.funnel-workspace .fm-content{width:100%!important;min-width:0!important;flex:1 1 auto!important;overflow:visible!important}
+.funnel-workspace .fm-view{width:100%!important;min-width:0!important;overflow:visible!important}
+.funnel-workspace #slab{padding:16px!important;border:1px solid #e1e8f0!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 12px rgba(20,36,58,.04)!important;color:#17263b!important}
+.funnel-workspace .slab-head{margin-bottom:12px!important}
+.funnel-workspace .slab-head h2{color:#14243a!important;font-size:19px!important;font-weight:850!important}
+.funnel-workspace .slab-head p{color:#64748b!important;font-size:11px!important;font-weight:500!important}
+.funnel-workspace .slab-refresh{min-height:36px!important;border:1px solid #d8e2ed!important;border-radius:8px!important;background:#fff!important;color:#263b59!important;font-weight:800!important}
+.funnel-workspace .slab-kpis{gap:10px!important}
+.funnel-workspace .slab-kpi{min-height:76px!important;height:auto!important;border-radius:10px!important;padding:12px 14px!important}
+.funnel-workspace .slab-kpi b{font-size:10px!important;letter-spacing:.25px!important;color:#fff!important}
+.funnel-workspace .slab-kpi strong{font-size:25px!important;color:#fff!important}
+.funnel-workspace .slab-kpi small{font-size:11px!important;color:rgba(255,255,255,.9)!important}
+.funnel-workspace .slab-table-wrap,.funnel-workspace .dc-customer-records>div{overflow-x:auto!important;border:1px solid #dfe7f0!important;border-radius:9px!important;background:#fff!important}
+.funnel-workspace .slab-table{width:100%!important;min-width:620px!important;border-collapse:collapse!important}
+.funnel-workspace .slab-table th{background:#f4f7fb!important;color:#52637a!important;font-size:10px!important;font-weight:800!important;padding:10px 9px!important}
+.funnel-workspace .slab-table td{background:#fff!important;color:#263b59!important;font-size:11px!important;font-weight:650!important;padding:10px 9px!important;border-color:#e8edf3!important}
+.funnel-workspace .slab-table td:first-child{color:#172b49!important;font-weight:850!important}
+.funnel-workspace .slab-table .activev{color:#155ed6!important}
+.funnel-workspace .slab-table .overduev{color:#c62836!important}
+.funnel-workspace .slab-table .repaidv{color:#087c5c!important}
+.funnel-workspace .dc-customer-records{margin-top:16px!important}
+.funnel-workspace .dc-customer-records h3{color:#172b49!important;font-size:15px!important;font-weight:850!important;margin:0 0 8px!important}
+.funnel-workspace .dc-customer-records table{min-width:760px!important}
+.funnel-workspace .dc-customer-records th{background:#f4f7fb!important;color:#52637a!important;font-size:9px!important;font-weight:850!important;padding:10px!important}
+.funnel-workspace .dc-customer-records td{background:#fff!important;color:#263b59!important;font-size:10px!important;font-weight:600!important;padding:10px!important;border-bottom:1px solid #e8edf3!important}
+.funnel-workspace .dc-customer-records tbody tr:hover td{background:#f7fbff!important}
+.funnel-workspace .fm-user-table th,.funnel-workspace .fm-user-table td{color:#263b59!important}
+.funnel-workspace .fm-user-table th{background:#f4f7fb!important;color:#52637a!important}
+@media(max-width:1050px){.funnel-workspace .fm-tabs.application-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:650px){.content.funnel-workspace{padding:12px!important}.funnel-workspace .page-head{align-items:flex-start!important}.funnel-workspace .fm-tabs.application-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.funnel-workspace .fm-context .context-status{display:none!important}.funnel-workspace .slab-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.funnel-workspace #slab{padding:11px!important}.funnel-workspace .slab-head{align-items:flex-start!important;gap:10px!important}.funnel-workspace .slab-head h2{font-size:16px!important}}
