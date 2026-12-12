@@ -27,7 +27,21 @@ const style=document.createElement('style');style.textContent="\n#reports{font-f
 @media(max-width:1250px){#reports{padding:16px!important}#reports .an-cards{grid-template-columns:repeat(4,minmax(0,1fr))}#reports .an-card{min-height:96px}}
 @media(max-width:850px){#reports .an-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#reports .an-table{min-width:700px}#reports .an-funnel{overflow-x:auto}#reports .an-head{align-items:flex-start}}
 @media(max-width:520px){#reports{padding:12px!important}#reports .an-cards{grid-template-columns:1fr 1fr;gap:8px}#reports .an-card{padding:11px 9px;min-height:88px;gap:7px}#reports .an-card-icon{width:27px;height:27px;flex-basis:27px}#reports .an-card-label{font-size:10px}#reports .an-card-value{font-size:18px}#reports .an-head h1{font-size:24px}}
-`;document.head.appendChild(style);
+`;
+/* Analytics page shell repair: keep the entire viewport light and use full workspace width. */
+style.textContent += `
+html:has(#reports.activePage),body:has(#reports.activePage),.main:has(#reports.activePage){background:#f4f7fb!important;color:#14243a!important;min-height:100vh!important}
+.main:has(#reports.activePage){height:auto!important;min-height:100vh!important;align-self:stretch!important}
+#reports.activePage{display:block!important;position:relative!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:calc(100vh - 104px)!important;height:auto!important;margin:0!important;padding:24px 26px 36px!important;background:#f4f7fb!important;color:#14243a!important;overflow:visible!important}
+#reports.activePage .an-shell{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
+#reports.activePage .an-head{width:100%!important}
+#reports.activePage .an-cards{width:100%!important;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#reports.activePage .an-funnel{width:100%!important}
+@media(max-width:1250px){#reports.activePage .an-cards{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:850px){#reports.activePage{padding:16px!important}#reports.activePage .an-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){#reports.activePage{padding:12px!important}}
+`;
+document.head.appendChild(style);
 const esc=v=>String(v??'—').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 let d=null;
 const money=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:0});
