@@ -4,19 +4,49 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0" },
-        { "key": "Pragma", "value": "no-cache" },
-        { "key": "Expires", "value": "0" }
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+        },
+        {
+          "key": "Pragma",
+          "value": "no-cache"
+        },
+        {
+          "key": "Expires",
+          "value": "0"
+        }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://directcredit-api.onrender.com/api/$1" },
-    { "source": "/customer", "destination": "/customer.html" },
-    { "source": "/customer/", "destination": "/customer.html" },
-    { "source": "/customer-login", "destination": "/customer.html" },
-    { "source": "/customer-login/", "destination": "/customer.html" },
-    { "source": "/apply", "destination": "/customer.html" },
-    { "source": "/apply/", "destination": "/customer.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/customer",
+      "destination": "/customer.html"
+    },
+    {
+      "source": "/customer/",
+      "destination": "/customer.html"
+    },
+    {
+      "source": "/customer-login",
+      "destination": "/customer.html"
+    },
+    {
+      "source": "/customer-login/",
+      "destination": "/customer.html"
+    },
+    {
+      "source": "/apply",
+      "destination": "/customer.html"
+    },
+    {
+      "source": "/apply/",
+      "destination": "/customer.html"
+    }
   ]
 }
