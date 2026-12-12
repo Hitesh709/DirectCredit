@@ -1,6 +1,6 @@
 const API=(window.DIRECTCREDIT_API_URL||'/api').replace(/\/$/,'');const TOKEN='directcredit_customer_token',CID='directcredit_customer_id';let data=null,app=null,wi=0,otpRequestId=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));const money=v=>v==null||v===''||Number.isNaN(Number(v))?'—':'₹'+Number(v).toLocaleString('en-IN');const txt=(v,f='—')=>v==null||String(v).trim()===''?f:String(v);const stat=v=>txt(v).replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-async function api(path,opt={}){const h={Accept:'application/json',...(opt.headers||{})},t=sessionStorage.getItem(TOKEN);if(t)h.Authorization='Bearer '+t;const r=await fetch(API+path,{...opt,headers:h});const b=await r.json().catch(()=>null);if(!r.ok)throw Error(b?.detail||b?.message||('Request failed ('+r.status+')'));return b}
+async function api(path,opt={}){const h={Accept:'application/json',...(opt.headers||{})},t=sessionStorage.getItem(TOKEN);if(t)h.Authorization='Bearer '+t;const r=await fetch(API+path,{...opt,headers:h});const b=await r.json().catch(()=>null);if(!r.ok)throw Error(b?.error?.message||b?.detail||b?.message||('Request failed ('+r.status+')'));return b}
 function msg(id,s,e=false){const x=document.getElementById(id);if(x){x.textContent=s||'';x.className='msg'+(e?' error':' success')}}
 async function load(){const id=sessionStorage.getItem(CID);if(!id)throw Error('No customer session');data=await api('/services/api/v1/customers/'+encodeURIComponent(id)+'/360');render();await loadApps();await loadActive()}
 function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));const names={dashboard:'Dashboard',application:'Applications',loans:'My Loans',repayments:'Repayments',documents:'Documents',profile:'My Profile',support:'Support'};document.getElementById('title').textContent=names[page]||'Customer';}
@@ -331,5 +331,33 @@ async function login(e){
 }
 function logout(){sessionStorage.removeItem(TOKEN);sessionStorage.removeItem(CID);sessionStorage.removeItem('mobile_otp_verified');location.reload()}
 document.addEventListener('click',e=>{const n=e.target.closest('.nav');if(n)go(n.dataset.page);const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
-document.getElementById('publicApplyForm').addEventListener('submit',async function(e){e.preventDefault();const button=document.getElementById('publicApplySubmit');const name=document.getElementById('publicName').value.trim();const mobile=document.getElementById('publicMobile').value.replace(/\\D/g,'').slice(0,10);const amount=Number(document.getElementById('publicAmount').value);const tenure=Number(document.getElementById('publicTenure').value);const box=document.getElementById('publicApplyMsg');if(name.length<2||mobile.length!==10||!Number.isFinite(amount)||amount<5000||amount>15000||!Number.isInteger(tenure)){box.textContent='Please check your name, 10-digit mobile, loan amount and tenure.';box.className='msg error';return;}button.disabled=true;button.textContent='Submitting…';box.textContent='';try{const result=await api('/public/loan-applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,mobile,requested_amount:amount,tenure_months:tenure})});box.textContent='Application submitted successfully. Reference: '+result.application_reference+'. Our team will contact you after verification.';box.className='msg success';document.getElementById('publicApplyForm').reset();}catch(err){box.textContent=err.message;box.className='msg error';}finally{button.disabled=false;button.textContent='Submit Loan Application';}});
+const publicForm=document.getElementById('publicApplyForm');
+if(publicForm){publicForm.addEventListener('submit',async function(e){
+ e.preventDefault();
+ const button=document.getElementById('publicApplySubmit');
+ const box=document.getElementById('publicApplyMsg');
+ const name=document.getElementById('publicName').value.trim();
+ const mobile=document.getElementById('publicMobile').value.replace(/\D/g,'').slice(0,10);
+ const amount=Number(document.getElementById('publicAmount').value);
+ const tenure=Number(document.getElementById('publicTenure').value);
+ box.textContent='';
+ box.className='msg';
+ if(name.length<2||mobile.length!==10||!Number.isFinite(amount)||amount<5000||amount>15000||!Number.isInteger(tenure)){
+  box.textContent='Please enter a valid name, 10-digit mobile number, loan amount between ₹5,000 and ₹15,000, and tenure.';
+  box.className='msg error';return;
+ }
+ button.disabled=true;button.textContent='Submitting…';
+ try{
+  const result=await api('/public/loan-applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,mobile,requested_amount:amount,tenure_months:tenure})});
+  box.textContent='APPLICATION SUBMITTED SUCCESSFULLY — Reference: '+(result.application_reference||'Pending')+'. Keep this reference for follow-up. Mobile verification is pending.';
+  box.className='msg success';
+  const ref=document.createElement('div');ref.className='notice';ref.style.marginTop='12px';ref.style.padding='14px';ref.style.border='1px solid #16a34a';ref.style.background='#f0fdf4';ref.style.color='#166534';ref.style.fontWeight='800';ref.textContent='Application Reference: '+(result.application_reference||'Pending');
+  box.appendChild(ref);
+  button.textContent='Application Submitted';button.disabled=true;
+ }catch(err){
+  const detail=err.message||'Unknown submission error';
+  box.textContent='SUBMISSION FAILED: '+detail+'. Your application has not been confirmed. Please try again or contact support.';
+  box.className='msg error';button.disabled=false;button.textContent='Retry Submission';
+ }
+});}
 document.getElementById('print')?.addEventListener('click',()=>window.print());
