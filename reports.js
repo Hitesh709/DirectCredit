@@ -41,6 +41,13 @@ html:has(#reports.activePage),body:has(#reports.activePage),.main:has(#reports.a
 @media(max-width:850px){#reports.activePage{padding:16px!important}#reports.activePage .an-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:520px){#reports.activePage{padding:12px!important}}
 `;
+
+style.textContent += `
+#reports .an-card[role="button"]{cursor:pointer;position:relative;outline:none;transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+#reports .an-card[role="button"]:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 8px 18px rgba(20,36,58,.18)}
+#reports .an-card[role="button"]:focus-visible{outline:3px solid #536dfe;outline-offset:3px}
+#reports .an-card[role="button"].selected{box-shadow:0 0 0 3px #fff,0 0 0 6px #536dfe,0 9px 20px rgba(20,36,58,.2);transform:translateY(-2px)}
+`;
 document.head.appendChild(style);
 const esc=v=>String(v??'—').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 let d=null;
@@ -49,7 +56,7 @@ const num=v=>Number(v||0).toLocaleString('en-IN');
 const pct=(a,b)=>Number(b)?((Number(a||0)/Number(b))*100).toFixed(1)+'%':'0%';
 
 function card(label,value,cls,icon){
-  return '<div class="an-card '+cls+'"><div class="an-card-icon">'+icon+'</div><div class="an-card-body"><div class="an-card-label">'+label+' <span class="an-card-info">ⓘ</span></div><div class="an-card-value">'+num(value)+'</div></div></div>';
+  return '<div class="an-card '+cls+'" role="button" tabindex="0" aria-pressed="false" data-kpi="'+esc(label)+'" title="Select '+esc(label)+'"><div class="an-card-icon">'+icon+'</div><div class="an-card-body"><div class="an-card-label">'+label+' <span class="an-card-info">ⓘ</span></div><div class="an-card-value">'+num(value)+'</div></div></div>';
 }
 function fallbackFunnel(){
   const a=Number(d.applications||0),u=Number(d.unique_users||0),r=Number(d.repeat_users||0),p=Number(d.pending||0),drop=Number(d.rejected||0);
@@ -90,6 +97,20 @@ function render(){
     return '<tr><td>'+esc(x.name)+'</td><td>'+num(x.applications)+'</td><td>'+num(x.unique_users)+'</td><td class="repeat">'+num(x.repeat_users)+'</td><td class="completed">'+num(x.completed)+'</td><td class="pending">'+num(x.pending)+'</td><td class="dropped">'+num(x.dropped)+'</td><td class="drop">'+dropPct+'</td></tr>';
   }).join('')+'</tbody></table><div class="an-note">Repaid '+num(a.repaid_lms??d.repaid_loans)+' · Overdue '+num(a.overdue_lms??d.overdue_loans)+' · Upcoming '+num(a.upcoming_lms??0)+' · Due today '+num(a.due_today_lms??0)+'</div></section></div>';
   document.getElementById('anRefresh').onclick=load;
+  const kpiCards=el.querySelectorAll('.an-card[role="button"]');
+  const selectKpi=cardEl=>{
+    kpiCards.forEach(item=>{
+      const selected=item===cardEl;
+      item.classList.toggle('selected',selected);
+      item.setAttribute('aria-pressed',selected?'true':'false');
+    });
+  };
+  kpiCards.forEach(cardEl=>{
+    cardEl.addEventListener('click',()=>selectKpi(cardEl));
+    cardEl.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();selectKpi(cardEl);}
+    });
+  });
 }
 async function load(){
   el.innerHTML='<div class="an-empty">Loading analytics…</div>';
