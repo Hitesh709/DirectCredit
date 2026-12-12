@@ -95,7 +95,28 @@ def customer_me(claims:dict=Depends(get_current_customer),db:Session=Depends(get
     customer=db.get(CustomerRecord,int(claims["user_id"]))
     if not customer: raise HTTPException(404,"Customer not found")
     return customer_public_payload(customer)
-@app.post("/api/public/loan-applications")\ndef public_loan_intake(payload:PublicLoanIntake,request:Request,db:Session=Depends(get_db)):\n    """Create a customer and initial loan application from the public no-OTP intake form."""\n    mobile=payload.mobile.strip()\n    existing=db.query(CustomerRecord).filter(CustomerRecord.mobile.in_([mobile,f"+91{mobile}",f"91{mobile}"])).first()\n    if existing:\n        raise HTTPException(409,"An application for this mobile number may already exist. Please contact DirectCredit support to continue.")\n    try:\n        customer=CustomerRecord(name=payload.name.strip(),mobile=mobile,customer_type="Individual",occupation="Business",kyc_status="pending",email_verified="pending",selfie_status="pending",ownership_proof_status="pending",session_version=1)\n        db.add(customer); db.flush()\n        customer.customer_code=f"CUST{customer.id:08d}"\n        assessment=assess_amount(float(payload.requested_amount))\n        loan=LoanRecord(customer_id=customer.id,requested_amount=float(payload.requested_amount),eligible_amount=assessment["eligible_amount"],monthly_emi=round(assessment["eligible_amount"]/payload.tenure_months,2),tenure_months=payload.tenure_months,product="Micro Business Loan",status="draft",current_stage="CUSTOMER_INTAKE")\n        db.add(loan); db.flush()\n        audit_http(request,db,action="PUBLIC_LOAN_APPLICATION_SUBMITTED",entity_type="loan_application",entity_id=loan.id,customer_id=customer.id,loan_id=loan.id,details={"mobile_verification":"pending","requested_amount":loan.requested_amount,"tenure_months":loan.tenure_months})\n        db.commit()\n        return {"submitted":True,"application_reference":f"DC{loan.id:08d}","customer_reference":customer.customer_code,"loan_id":loan.id,"status":"submitted","mobile_verification":"pending"}\n    except Exception:\n        db.rollback()\n        raise\n\n@app.post("/api/customers",response_model=CustomerOut)
+@app.post("/api/public/loan-applications")
+def public_loan_intake(payload:PublicLoanIntake,request:Request,db:Session=Depends(get_db)):
+    """Create a customer and initial loan application from the public no-OTP intake form."""
+    mobile=payload.mobile.strip()
+    existing=db.query(CustomerRecord).filter(CustomerRecord.mobile.in_([mobile,f"+91{mobile}",f"91{mobile}"])).first()
+    if existing:
+        raise HTTPException(409,"An application for this mobile number may already exist. Please contact DirectCredit support to continue.")
+    try:
+        customer=CustomerRecord(name=payload.name.strip(),mobile=mobile,customer_type="Individual",occupation="Business",kyc_status="pending",email_verified="pending",selfie_status="pending",ownership_proof_status="pending",session_version=1)
+        db.add(customer); db.flush()
+        customer.customer_code=f"CUST{customer.id:08d}"
+        assessment=assess_amount(float(payload.requested_amount))
+        loan=LoanRecord(customer_id=customer.id,requested_amount=float(payload.requested_amount),eligible_amount=assessment["eligible_amount"],monthly_emi=round(assessment["eligible_amount"]/payload.tenure_months,2),tenure_months=payload.tenure_months,product="Micro Business Loan",status="draft",current_stage="CUSTOMER_INTAKE")
+        db.add(loan); db.flush()
+        audit_http(request,db,action="PUBLIC_LOAN_APPLICATION_SUBMITTED",entity_type="loan_application",entity_id=loan.id,customer_id=customer.id,loan_id=loan.id,details={"mobile_verification":"pending","requested_amount":loan.requested_amount,"tenure_months":loan.tenure_months})
+        db.commit()
+        return {"submitted":True,"application_reference":f"DC{loan.id:08d}","customer_reference":customer.customer_code,"loan_id":loan.id,"status":"submitted","mobile_verification":"pending"}
+    except Exception:
+        db.rollback()
+        raise
+
+@app.post("/api/customers",response_model=CustomerOut)
 def create_customer(payload:CustomerCreate,request:Request,db:Session=Depends(get_db)):
     c=CustomerRecord(**payload.model_dump()); db.add(c); db.commit(); db.refresh(c)
     if not c.customer_code: c.customer_code=f"CUST{c.id:08d}"; db.commit(); db.refresh(c)
