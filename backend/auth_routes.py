@@ -85,7 +85,16 @@ def customer_mobile_otp_request(payload: dict, db: Session = Depends(get_db)):
     if os.getenv("APP_ENV", "development").lower() != "production" and os.getenv("ALLOW_TEST_OTP_BYPASS", "false").lower() in {"1", "true", "yes"}:
         return {"status": "SUCCESS", "request_id": "TEST-OTP-" + mobile, "provider_kind": "otp", "provenance": "development_test_bypass", "data": {"test_mode": True, "message": "Development only: any non-empty OTP will be accepted."}}
     result = request_provider("otp", {"action": "send", "mobile": mobile})
-    return {"status": result.get("status"), "request_id": result.get("request_id"), "provider_kind": "otp", "provenance": result.get("provenance"), "data": result.get("data") or {}}
+    if result.get("status") != "SUCCESS" or not result.get("request_id"):
+        status = result.get("status")
+        if status == "NOT_CONFIGURED":
+            raise HTTPException(503, "OTP service is not configured. Set DC_OTP_URL and DC_OTP_TOKEN in the API environment.")
+        if status == "PROVIDER_UNAVAILABLE":
+            raise HTTPException(503, "OTP provider is unavailable. Check the provider URL and service status.")
+        if status == "PROVIDER_ERROR":
+            raise HTTPException(502, "OTP provider rejected the send request. Check provider credentials and request format.")
+        raise HTTPException(502, "OTP provider returned an invalid response. Check provider integration settings.")
+    return {"status": "SUCCESS", "request_id": result["request_id"], "provider_kind": "otp", "provenance": result.get("provenance"), "data": result.get("data") or {}}
 
 @router.post("/customer-mobile-otp/verify")
 def customer_mobile_otp_verify(payload: dict, db: Session = Depends(get_db)):
