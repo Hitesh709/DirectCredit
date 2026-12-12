@@ -1,4 +1,5 @@
 """Application authentication routes."""
+import os
 from fastapi import APIRouter, Depends, Header, HTTPException
 from sqlalchemy.orm import Session
 from .database import get_db
@@ -81,6 +82,8 @@ def customer_mobile_otp_request(payload: dict, db: Session = Depends(get_db)):
     c = db.query(CustomerRecord).filter(CustomerRecord.mobile.in_([mobile, f"+91{mobile}", f"91{mobile}"])).first()
     if not c:
         raise HTTPException(404, "No customer record is registered for this mobile number")
+    if os.getenv("APP_ENV", "development").lower() != "production" and os.getenv("ALLOW_TEST_OTP_BYPASS", "false").lower() in {"1", "true", "yes"}:
+        return {"status": "SUCCESS", "request_id": "TEST-OTP-" + mobile, "provider_kind": "otp", "provenance": "development_test_bypass", "data": {"test_mode": True, "message": "Development only: any non-empty OTP will be accepted."}}
     result = request_provider("otp", {"action": "send", "mobile": mobile})
     return {"status": result.get("status"), "request_id": result.get("request_id"), "provider_kind": "otp", "provenance": result.get("provenance"), "data": result.get("data") or {}}
 
@@ -92,10 +95,15 @@ def customer_mobile_otp_verify(payload: dict, db: Session = Depends(get_db)):
     request_id = str(payload.get("request_id") or "").strip()
     if len(mobile) != 10 or not otp or not request_id:
         raise HTTPException(422, "Mobile, OTP and OTP request reference are required")
-    result = request_provider("otp", {"action": "verify", "mobile": mobile, "otp": otp, "request_id": request_id}, request_id)
-    approved = result.get("status") == "SUCCESS" and ((result.get("data") or {}).get("approved") is True or str((result.get("data") or {}).get("status") or "").upper() == "APPROVED")
-    if not approved:
-        raise HTTPException(401, "OTP verification was not approved by the configured provider")
+    test_bypass = os.getenv("APP_ENV", "development").lower() != "production" and os.getenv("ALLOW_TEST_OTP_BYPASS", "false").lower() in {"1", "true", "yes"}
+    if test_bypass:
+        if request_id != "TEST-OTP-" + mobile:
+            raise HTTPException(401, "Invalid or expired OTP request reference")
+    else:
+        result = request_provider("otp", {"action": "verify", "mobile": mobile, "otp": otp, "request_id": request_id}, request_id)
+        approved = result.get("status") == "SUCCESS" and ((result.get("data") or {}).get("approved") is True or str((result.get("data") or {}).get("status") or "").upper() == "APPROVED")
+        if not approved:
+            raise HTTPException(401, "OTP verification was not approved by the configured provider")
     c = db.query(CustomerRecord).filter(CustomerRecord.mobile.in_([mobile, f"+91{mobile}", f"91{mobile}"])).first()
     if not c:
         raise HTTPException(404, "Customer not found")
