@@ -94,3 +94,125 @@ body:has(.funnel-workspace){background:#f4f7fb!important;color:#17263b!important
 .funnel-workspace .fm-user-table th{background:#f4f7fb!important;color:#52637a!important}
 @media(max-width:1050px){.funnel-workspace .fm-tabs.application-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:650px){.content.funnel-workspace{padding:12px!important}.funnel-workspace .page-head{align-items:flex-start!important}.funnel-workspace .fm-tabs.application-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.funnel-workspace .fm-context .context-status{display:none!important}.funnel-workspace .slab-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.funnel-workspace #slab{padding:11px!important}.funnel-workspace .slab-head{align-items:flex-start!important;gap:10px!important}.funnel-workspace .slab-head h2{font-size:16px!important}}
+
+
+/* Unified component system across all six Funnel & Matrix tabs */
+.funnel-workspace .fm-view{width:100%!important}
+.funnel-workspace .fm-view>div[id]{width:100%!important;max-width:none!important}
+.funnel-workspace #disbursementMatrix,
+.funnel-workspace #repayment,
+.funnel-workspace #calendar,
+.funnel-workspace #pipeline,
+.funnel-workspace #registrationUsers{
+  width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+  padding:16px!important;border:1px solid #dfe7f0!important;border-radius:12px!important;
+  background:#fff!important;color:#17263b!important;box-shadow:0 3px 12px rgba(20,36,58,.045)!important;
+  font-family:Inter,Segoe UI,Arial,sans-serif!important
+}
+.funnel-workspace #disbursementMatrix .dm-head h2,
+.funnel-workspace #repayment .rm-head h2,
+.funnel-workspace #calendar .dc-cal-head h2,
+.funnel-workspace #pipeline .lp-head h2,
+.funnel-workspace #registrationUsers h2{color:#14243a!important;font-size:19px!important;font-weight:850!important}
+.funnel-workspace #disbursementMatrix .dm-head p,
+.funnel-workspace #repayment .rm-head p,
+.funnel-workspace #calendar p,
+.funnel-workspace #pipeline .lp-head p,
+.funnel-workspace #registrationUsers p{color:#64748b!important;font-size:11px!important;font-weight:500!important}
+.funnel-workspace .dm-kpis,
+.funnel-workspace .rm-kpis,
+.funnel-workspace .dc-cal-kpis,
+.funnel-workspace .lp-kpis,
+.funnel-workspace .fm-user-kpis,
+.funnel-workspace .slab-kpis{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:10px!important;margin:12px 0!important
+}
+.funnel-workspace .dm-kpi,
+.funnel-workspace .rm-kpi,
+.funnel-workspace .dc-cal-kpi,
+.funnel-workspace .lp-kpi,
+.funnel-workspace .fm-user-kpi,
+.funnel-workspace .slab-kpi{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;height:88px!important;
+  min-height:88px!important;max-height:88px!important;margin:0!important;padding:12px 14px!important;
+  border:1px solid #dfe7f0!important;border-radius:10px!important;display:flex!important;
+  flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
+  gap:0!important;box-shadow:0 2px 7px rgba(20,36,58,.055)!important;overflow:hidden!important
+}
+.funnel-workspace .dm-kpi.dark,.funnel-workspace .slab-kpi.dark,.funnel-workspace .dc-cal-kpi.dark,
+.funnel-workspace .lp-kpi{background:#14243a!important;color:#fff!important}
+.funnel-workspace .dm-kpi.blue,.funnel-workspace .dc-cal-kpi.blue{background:#2163d5!important;color:#fff!important}
+.funnel-workspace .dm-kpi.purple,.funnel-workspace .dc-cal-kpi.purple{background:#6544c8!important;color:#fff!important}
+.funnel-workspace .dm-kpi.green,.funnel-workspace .dc-cal-kpi.green,.funnel-workspace .slab-kpi.green{background:#11875d!important;color:#fff!important}
+.funnel-workspace .dc-cal-kpi.red,.funnel-workspace .slab-kpi.red{background:#c92d3b!important;color:#fff!important}
+.funnel-workspace .slab-kpi.blue{background:#2163d5!important;color:#fff!important}
+.funnel-workspace .rm-kpi{background:#fff!important;color:#17263b!important;border-top:3px solid #2163d5!important}
+.funnel-workspace .rm-kpi.blue{border-top-color:#2163d5!important}
+.funnel-workspace .rm-kpi.green{border-top-color:#11875d!important}
+.funnel-workspace .rm-kpi.orange{border-top-color:#c47a16!important}
+.funnel-workspace .rm-kpi.red{border-top-color:#c92d3b!important}
+.funnel-workspace .fm-user-kpi{background:#fff!important;color:#17263b!important}
+.funnel-workspace .lp-kpi{height:88px!important}
+.funnel-workspace .dm-kpi b,.funnel-workspace .dm-kpi strong,.funnel-workspace .dm-kpi small,
+.funnel-workspace .dc-cal-kpi .label,.funnel-workspace .dc-cal-kpi strong,.funnel-workspace .dc-cal-kpi small,
+.funnel-workspace .slab-kpi b,.funnel-workspace .slab-kpi strong,.funnel-workspace .slab-kpi small,
+.funnel-workspace .lp-kpi b,.funnel-workspace .lp-kpi strong,.funnel-workspace .lp-kpi small{color:#fff!important}
+.funnel-workspace .rm-kpi small,.funnel-workspace .fm-user-kpi small{color:#64748b!important;font-size:9px!important;font-weight:850!important}
+.funnel-workspace .rm-kpi strong,.funnel-workspace .fm-user-kpi strong{color:#17263b!important;font-size:22px!important;font-weight:850!important}
+.funnel-workspace .rm-kpi span,.funnel-workspace .fm-user-kpi span{color:#64748b!important;font-size:10px!important}
+.funnel-workspace .fm-user-kpi strong{font-size:22px!important}
+.funnel-workspace .dm-kpi strong,.funnel-workspace .dc-cal-kpi strong,.funnel-workspace .slab-kpi strong,.funnel-workspace .lp-kpi strong{font-size:22px!important;line-height:1.1!important;margin:5px 0 2px!important}
+.funnel-workspace .dm-kpi small,.funnel-workspace .dc-cal-kpi small,.funnel-workspace .slab-kpi small,.funnel-workspace .lp-kpi small{font-size:10px!important;margin-top:3px!important}
+.funnel-workspace .dm-kpi i,.funnel-workspace .lp-icon{display:none!important}
+.funnel-workspace .dc-cal-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.funnel-workspace .lp-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.funnel-workspace .fm-user-table,
+.funnel-workspace .dm-table-wrap,
+.funnel-workspace .rm-table-wrap,
+.funnel-workspace .dc-cal-panel,
+.funnel-workspace .lp-panel,
+.funnel-workspace .lp-table-wrap{width:100%!important;max-width:none!important;border:1px solid #dfe7f0!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important;overflow:auto!important}
+.funnel-workspace .fm-user-table table,
+.funnel-workspace .dm-table,.funnel-workspace .rm-table,
+.funnel-workspace .dc-cal-table,.funnel-workspace .lp-table{width:100%!important;border-collapse:collapse!important}
+.funnel-workspace .fm-user-table th,.funnel-workspace .dm-table th,
+.funnel-workspace .rm-table th,.funnel-workspace .dc-cal-table th,
+.funnel-workspace .lp-table th{background:#f1f5f9!important;color:#475569!important;font-size:10px!important;font-weight:850!important;padding:11px 10px!important;line-height:1.3!important}
+.funnel-workspace .fm-user-table td,.funnel-workspace .dm-table td,
+.funnel-workspace .rm-table td,.funnel-workspace .dc-cal-table td,
+.funnel-workspace .lp-table td{background:#fff!important;color:#24364f!important;font-size:11px!important;font-weight:600!important;padding:11px 10px!important;line-height:1.35!important;border-bottom:1px solid #e8edf3!important}
+.funnel-workspace .fm-user-table tbody tr:hover td,
+.funnel-workspace .dm-table tbody tr:hover td,.funnel-workspace .rm-table tbody tr:hover td,
+.funnel-workspace .dc-cal-table tbody tr:hover td,.funnel-workspace .lp-table tbody tr:hover td{background:#f7faff!important}
+.funnel-workspace .fm-user-kpi small,.funnel-workspace .fm-user-kpi span{color:#64748b!important}
+.funnel-workspace .fm-user-kpi strong{color:#17263b!important}
+.funnel-workspace .fm-user-table td:first-child{color:#334155!important}
+.funnel-workspace .fm-pill{background:#e8f5ee!important;color:#087c5c!important}
+.funnel-workspace .dc-cal-kpi .label{font-size:10px!important;font-weight:850!important}
+.funnel-workspace .dc-cal-kpi .info{display:none!important}
+.funnel-workspace .dc-cal-panel-head{color:#172b49!important;font-size:14px!important}
+.funnel-workspace .lp-panel{padding:14px!important;margin-bottom:12px!important}
+.funnel-workspace .lp-panel>h3{color:#172b49!important;font-size:14px!important;font-weight:850!important}
+.funnel-workspace .lp-bottom{grid-template-columns:repeat(4,minmax(0,1fr))!important;border:1px solid #dfe7f0!important;border-radius:10px!important}
+.funnel-workspace .lp-bottom-item{min-width:0!important;padding:13px!important}
+.funnel-workspace .slab-table td:not(:first-child){color:#263b59!important}
+.funnel-workspace .slab-table td:nth-child(3){color:#155ed6!important}
+.funnel-workspace .slab-table td:nth-child(4){color:#c62836!important}
+.funnel-workspace .slab-table td:nth-child(5){color:#087c5c!important}
+.funnel-workspace .fm-source-badge{color:#155ed6!important;background:#edf4ff!important;border:1px solid #d6e6ff!important;border-radius:999px!important;padding:6px 9px!important;font-size:10px!important;font-weight:800!important}
+.funnel-workspace button{font-family:inherit!important;font-size:11px!important;font-weight:800!important}
+@media(max-width:1100px){
+ .funnel-workspace .dm-kpis,.funnel-workspace .rm-kpis,.funnel-workspace .dc-cal-kpis,
+ .funnel-workspace .lp-kpis,.funnel-workspace .fm-user-kpis,.funnel-workspace .slab-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .funnel-workspace .lp-bottom{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:650px){
+ .funnel-workspace #disbursementMatrix,.funnel-workspace #repayment,.funnel-workspace #calendar,
+ .funnel-workspace #pipeline,.funnel-workspace #registrationUsers{padding:11px!important}
+ .funnel-workspace .dm-kpis,.funnel-workspace .rm-kpis,.funnel-workspace .dc-cal-kpis,
+ .funnel-workspace .lp-kpis,.funnel-workspace .fm-user-kpis,.funnel-workspace .slab-kpis{grid-template-columns:1fr!important}
+ .funnel-workspace .dm-kpi,.funnel-workspace .rm-kpi,.funnel-workspace .dc-cal-kpi,
+ .funnel-workspace .lp-kpi,.funnel-workspace .fm-user-kpi,.funnel-workspace .slab-kpi{height:80px!important;min-height:80px!important;max-height:80px!important}
+ .funnel-workspace .lp-bottom{grid-template-columns:1fr!important}
+}
