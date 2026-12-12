@@ -307,6 +307,7 @@ async function requestLoginOtp(){
  if(mobile.length!==10){msg('accessMsg','Enter a valid 10-digit mobile number.',true);return}
  try{
   const x=await api('/auth/customer-mobile-otp/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mobile})});
+  if(x.status!=='SUCCESS'||!x.request_id)throw Error('OTP provider did not confirm the request. Check API OTP configuration.');
   otpRequestId=x.request_id;
   document.getElementById('otpLabel').classList.remove('hidden');
   document.getElementById('verifyOtp').classList.remove('hidden');
