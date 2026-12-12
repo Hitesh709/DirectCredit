@@ -1,0 +1,1290 @@
+/* DirectCredit Premium Dark theme
+   Refined premium-dark palette layered on top of the legacy stylesheets.
+   Visual only: no layout, script or API behaviour is changed. */
+
+:root{
+  color-scheme: dark;
+
+  /* canvas + surfaces */
+  --dc-bg:#060d1a;
+  --dc-bg-glow:#0a1628;
+  --dc-panel:#0a1526;
+  --dc-panel-2:#0d1c31;
+  --dc-raised:#11233c;
+  --dc-line:rgba(122,164,224,.16);
+  --dc-line-strong:rgba(130,172,232,.30);
+
+  /* type */
+  --dc-text:#e9f0fb;
+  --dc-heading:#f5f9ff;
+  --dc-muted:#93a7c4;
+
+  /* accents */
+  --dc-accent:#4f8cff;
+  --dc-accent-2:#22d3ee;
+  --dc-emerald:#2dd4a7;
+  --dc-amber:#f5b83d;
+  --dc-red:#ff6b81;
+  --dc-violet:#9a8bff;
+
+  /* legacy variable remaps so older pages inherit the dark palette */
+  --dc-canvas:#060d1a;
+  --dc-surface:#0a1526;
+  --dc-navy:#e9f0fb;
+  --dc-navy-deep:#060d1a;
+  --dc-border:rgba(122,164,224,.16);
+  --fp-bg:#060d1a;
+  --fp-surface:#0a1526;
+  --fp-ink:#e9f0fb;
+  --fp-muted:#93a7c4;
+  --fp-line:rgba(122,164,224,.16);
+  --fp-navy:#e9f0fb;
+  --fp-navy-2:#c9d8ee;
+  --ink:#e9f0fb;
+  --bg:#060d1a;
+  --muted:#93a7c4;
+  --line:rgba(122,164,224,.16);
+  --navy:#e9f0fb;
+  --ui-text:#e9f0fb;
+  --ui-muted:#93a7c4;
+  --ui-line:rgba(122,164,224,.16);
+  --ui-bg:#060d1a;
+  --ui-card:#0a1526;
+}
+
+/* ---------- base ---------- */
+html,body{
+  background:var(--dc-bg)!important;
+  color:var(--dc-text)!important;
+}
+/* A few legacy rules use :has() scoped body backgrounds (specificity 0,1,1) to
+   force a light page. body:has(*) keeps the dark canvas on every page. */
+body:has(*),html:root body:has(*):not(#dc-disable-dark){
+  background-color:var(--dc-bg)!important;
+  background-image:
+    radial-gradient(1100px 520px at 82% -12%, rgba(46,101,196,.16), transparent 62%),
+    radial-gradient(900px 480px at 8% 108%, rgba(34,211,238,.07), transparent 60%)!important;
+  background-attachment:fixed!important;
+  color:var(--dc-text)!important;
+}
+body{
+  background-image:
+    radial-gradient(1100px 520px at 82% -12%, rgba(46,101,196,.16), transparent 62%),
+    radial-gradient(900px 480px at 8% 108%, rgba(34,211,238,.07), transparent 60%)!important;
+  background-attachment:fixed!important;
+}
+h1,h2,h3,h4,h5,h6,strong,b{color:var(--dc-heading)!important}
+p,small,label,span,li,td,th,div{color:inherit}
+a{color:#8dc0ff}
+a:hover{color:#b6d6ff}
+::selection{background:rgba(79,140,255,.35);color:#fff}
+
+/* ---------- content canvases stay transparent over the app background ---------- */
+.main,.page,#dashboard,#reports,.application-workspace,.funnel-workspace{
+  background:transparent!important;
+  color:var(--dc-text)!important;
+}
+
+/* ---------- legacy light surfaces -> dark panels ---------- */
+html:root body .accounting-btn,
+html:root body .accounting-panel,
+html:root body .outstanding-total,
+html:root body .accounting-table th,
+html:root body .repay-report,
+html:root body .dc-customer-records>div,
+html:root body .dc-customer-records th,
+html:root body .dc-customer-records tbody tr,
+html:root body .dc-customer-records tbody tr:nth-child(even),
+html:root body .dc-customer-records tbody tr:hover,
+html:root body .dc-customer-records td:nth-child(2),
+html:root body .head-actions button,
+html:root body .head-actions button:hover,
+html:root body .application-tabs,
+html:root body .application-context,
+html:root body .settlement-btn,
+html:root body .actions button,
+html:root body .settlement-table th,
+html:root body .collection-page th,
+html:root body .sidebar .nav:hover,
+html:root body #reports,
+html:root body .panel,
+html:root body .card,
+html:root body .dc-panel,
+html:root body .lp-panel,
+html:root body .dm-table-wrap,
+html:root body .slab-table-wrap,
+html:root body .rm-panel,
+html:root body .calendar-panel,
+html:root body .settlement-panel,
+html:root body .live-card,
+html:root body .bk-panel,
+html:root body .el-panel,
+html:root body .application-picker .picker-dialog,
+html:root body table th,
+html:root body table tbody tr:hover td,
+html:root body #dashboard .dc-exec-kpi.blue,
+html:root body #dashboard .dc-exec-kpi.purple,
+html:root body #dashboard .dc-exec-kpi.green,
+html:root body #dashboard .dc-exec-kpi.red,
+html:root body .application-summary-tabs .summary-tab,
+html:root body .application-summary-tabs .summary-tab.active,
+html:root body .application-tab:hover,
+html:root body .application-tab.active,
+html:root body .live-grid>div,
+html:root body .picker-header,
+html:root body .picker-list [aria-selected="true"],
+html:root body .picker-list .selected,
+html:root body .page iframe[data-src],
+html:root body .dc-export-bar,
+html:root body #disbursementMatrix .dm-filters,
+html:root body #calendar .calendar-filters,
+html:root body input,
+html:root body select,
+html:root body textarea,
+html:root body .dc-head,
+html:root body .fr-tab.selected,
+html:root body .summary-tab,
+html:root body .summary-tab.active,
+html:root body .picker-dialog,
+html:root body .picker-close,
+html:root body .picker-toolbar,
+html:root body .picker-toolbar input,
+html:root body .picker-row,
+html:root body .picker-row:hover,
+html:root body .picker-stage,
+html:root body .new-application-dialog,
+html:root body .new-application-close,
+html:root body .new-application-fields input,
+html:root body .new-application-fields select,
+html:root body .new-application-note,
+html:root body .new-application-message.success,
+html:root body .new-application-cancel,
+html:root body .application-workspace,
+html:root body .application-workspace .dc-export-bar button,
+html:root body .application-workspace .head-actions button,
+html:root body .application-workspace .summary-tab,
+html:root body .application-workspace .summary-tab.active,
+html:root body .application-workspace .application-context,
+html:root body .application-workspace .context-status b,
+html:root body .application-workspace .application-tabs,
+html:root body .application-workspace .application-tab.active,
+html:root body .eligibility-360 .el-status,
+html:root body .eligibility-360 .el-panel,
+html:root body .eligibility-360 .el-factor-chart i,
+html:root body .eligibility-360 .el-offer,
+html:root body .eligibility-360 .el-step i,
+html:root body .actions label,
+html:root body .avatar,
+html:root body .blue,
+html:root body .green,
+html:root body .purple,
+html:root body .cyan,
+html:root body .pale,
+html:root body .chart,
+html:root body .total-box,
+html:root body .transaction th,
+html:root body .avg span,
+html:root body .collection-page,
+html:root body .toolbar button,
+html:root body .actions button:hover,
+html:root body .toolbar button:hover,
+html:root body .alerts>div,
+html:root body .security,
+html:root body .toolbar,
+html:root body .toolbar input,
+html:root body .pill,
+html:root body .verified,
+html:root body th,
+html:root body .location,
+html:root body .status.success,
+html:root body .status.info,
+html:root body .rowactions button,
+html:root body .controlcards>div,
+html:root body .application-profile-section,
+html:root body .application-profile-field input,
+html:root body .application-profile-field select,
+html:root body .application-profile-field textarea,
+html:root body .profile-save-state,
+html:root body .profile-edit-field input,
+html:root body .profile-edit-field select,
+html:root body .profile-edit-field textarea,
+html:root body .profile-tabs button,
+html:root body .sub-tabs button,
+html:root body .profile-tabs,
+html:root body .profile-tabs button.active,
+html:root body .status.active,
+html:root body .metric.blue,
+html:root body .metric.green,
+html:root body .metric.purple,
+html:root body .metric.orange,
+html:root body .metric.cyan,
+html:root body .two-col mark,
+html:root body .loan-details mark,
+html:root body table mark,
+html:root body .table-panel th,
+html:root body .detail-item,
+html:root body .access,
+html:root body .access-card,
+html:root body .access input,
+html:root body .form-grid input,
+html:root body .form-grid select,
+html:root body .form-grid textarea,
+html:root body .outline,
+html:root body .side-brand .brand,
+html:root body .nav:hover,
+html:root body .nav.active,
+html:root body .pill.blue,
+html:root body .hero,
+html:root body .score,
+html:root body .detail-grid>div,
+html:root body .journey-row.done,
+html:root body .journey-num,
+html:root body .journey-row.done .journey-num,
+html:root body .table-wrap th,
+html:root body .table-wrap tr:hover td,
+html:root body .wstep.current,
+html:root body .wstep.done,
+html:root body .doc,
+html:root body .notice,
+html:root body .verification-card,
+html:root body .consent-card,
+html:root body .payment-card,
+html:root body .bureau-card,
+html:root body .eligibility-card,
+html:root body .verification-badge,
+html:root body .repeat-row,
+html:root body .upload-field,
+html:root body .eligibility-summary>div,
+html:root body tbody tr:hover,
+html:root body .metric-card,
+html:root body .kpi,
+html:root body .stat-card,
+html:root body .fm-panel,
+html:root body .application-view,
+html:root body .login-card,
+html:root body .customer-card,
+html:root body .summary-card,
+html:root body .secondary,
+html:root body .btn-secondary,
+html:root body button.secondary,
+html:root body .outline:hover,
+html:root body .secondary:hover,
+html:root body .btn-secondary:hover,
+html:root body .customer-nav button:hover,
+html:root body .customer-main,
+html:root body .content,
+html:root body .application-summary-tabs,
+html:root body .fm-tabs,
+html:root body .application-summary-tabs .summary-tab.active strong,
+html:root body .fm-tabs .fm-tab.active,
+html:root body .fm-tab.active,
+html:root body .application-tab[aria-selected=true],
+html:root body .fm-tab[aria-selected=true],
+html:root body .badge.green,
+html:root body #disbursementMatrix,
+html:root body .dm-refresh,
+html:root body .dm-kpi i,
+html:root body .dm-table th,
+html:root body .dm-filters,
+html:root body .dm-filters select,
+html:root body .dm-filters button,
+html:root body .dm-notes,
+html:root body #calendar,
+html:root body .dc-cal-btn,
+html:root body .dc-cal-panel,
+html:root body .dc-cal-panel-head select,
+html:root body .dc-cal-table th,
+html:root body .dc-cal-table .status-overdue,
+html:root body .dc-cal-page,
+html:root body .dc-cal-next,
+html:root body .dc-cal-select,
+html:root body .dc-exec-user:hover,
+html:root body .dc-profile-menu,
+html:root body .dc-profile-menu button,
+html:root body .dc-profile-menu button:hover,
+html:root body .application-tab.fm-tab,
+html:root body .application-tab.fm-tab.active,
+html:root body .fm-loading,
+html:root body .fm-empty,
+html:root body .fm-user-kpi,
+html:root body .fm-user-table,
+html:root body .fm-user-table th,
+html:root body .fm-pill,
+html:root body .content.funnel-workspace,
+html:root body .funnel-workspace .fm-tabs.application-tabs,
+html:root body .funnel-workspace .fm-tabs .fm-tab,
+html:root body .funnel-workspace .fm-tabs .application-tab,
+html:root body .funnel-workspace .fm-tabs .fm-tab:hover,
+html:root body .funnel-workspace .fm-tabs .fm-tab.active,
+html:root body .funnel-workspace .fm-context.application-context,
+html:root body .funnel-workspace #slab,
+html:root body .funnel-workspace .slab-refresh,
+html:root body .funnel-workspace .slab-table-wrap,
+html:root body .funnel-workspace .dc-customer-records>div,
+html:root body .funnel-workspace .slab-table th,
+html:root body .funnel-workspace .slab-table td,
+html:root body .funnel-workspace .dc-customer-records th,
+html:root body .funnel-workspace .dc-customer-records td,
+html:root body .funnel-workspace .dc-customer-records tbody tr:hover td,
+html:root body .funnel-workspace .fm-user-table th,
+html:root body .funnel-workspace #disbursementMatrix,
+html:root body .funnel-workspace #repayment,
+html:root body .funnel-workspace #calendar,
+html:root body .funnel-workspace #pipeline,
+html:root body .funnel-workspace #registrationUsers,
+html:root body .funnel-workspace .rm-kpi,
+html:root body .funnel-workspace .fm-user-kpi,
+html:root body .funnel-workspace .fm-user-table,
+html:root body .funnel-workspace .dm-table-wrap,
+html:root body .funnel-workspace .rm-table-wrap,
+html:root body .funnel-workspace .dc-cal-panel,
+html:root body .funnel-workspace .lp-panel,
+html:root body .funnel-workspace .lp-table-wrap,
+html:root body .funnel-workspace .dm-table th,
+html:root body .funnel-workspace .rm-table th,
+html:root body .funnel-workspace .dc-cal-table th,
+html:root body .funnel-workspace .lp-table th,
+html:root body .funnel-workspace .fm-user-table td,
+html:root body .funnel-workspace .dm-table td,
+html:root body .funnel-workspace .rm-table td,
+html:root body .funnel-workspace .dc-cal-table td,
+html:root body .funnel-workspace .lp-table td,
+html:root body .funnel-workspace .fm-user-table tbody tr:hover td,
+html:root body .funnel-workspace .dm-table tbody tr:hover td,
+html:root body .funnel-workspace .rm-table tbody tr:hover td,
+html:root body .funnel-workspace .dc-cal-table tbody tr:hover td,
+html:root body .funnel-workspace .lp-table tbody tr:hover td,
+html:root body .funnel-workspace .fm-pill,
+html:root body .funnel-workspace .fm-source-badge,
+html:root body .person,
+html:root body .stat,
+html:root body .person h2 span,
+html:root body .grid th,
+html:root body .okbg,
+html:root body .income,
+html:root body .verify,
+html:root body .address-ver,
+html:root body .clear,
+html:root body .application-tab,
+html:root body .context-status b,
+html:root body .live-empty,
+html:root body .cp-sidebar,
+html:root body .cp-active.bad,
+html:root body .cp-active.pending,
+html:root body .cp-side-grid>div,
+html:root body .cp-kpi,
+html:root body .cp-inner-tabs,
+html:root body .cp-inner-tab:hover,
+html:root body .cp-section,
+html:root body .cp-field-grid>div,
+html:root body .cp-table th,
+html:root body .cp-table tbody tr:nth-child(even),
+html:root body .cp-table tbody tr:hover,
+html:root body .cp-active,
+html:root body .cp-status.cp-active,
+html:root body .cp-status.cp-repaid,
+html:root body .cp-status.cp-overdue,
+html:root body .cp-status.cp-pending,
+html:root body .cp-doc,
+html:root body .cp-doc-icon,
+html:root body .cp-empty,
+html:root body .cp-alert,
+html:root body .ct-customer,
+html:root body .ct-stat,
+html:root body .ct-stat>span,
+html:root body .ct-stat.alt>span,
+html:root body .ct-stat.email>span,
+html:root body .ct-stat.score>span,
+html:root body .ct-stat em,
+html:root body .ct-card,
+html:root body .ct-pill.blue,
+html:root body .ct-pill.neutral,
+html:root body .ct-th,
+html:root body .ct-note,
+html:root body .ct-empty,
+html:root body .ct-risk-box,
+html:root body .ct-risk-box>span,
+html:root body .ct-note-box,
+html:root body .contact360 .ct-customer,
+html:root body .bk-customer,
+html:root body .bk-kpi,
+html:root body .bk-balance-cards div,
+html:root body .bk-balance-note,
+html:root body .bk-table th,
+html:root body .bk-table tbody tr:nth-child(even),
+html:root body .bk-dir.credit,
+html:root body .bk-dir.debit,
+html:root body .ky-customer,
+html:root body .ky-kpi,
+html:root body .ky-pill.neutral,
+html:root body .ky-panel,
+html:root body .ky-th,
+html:root body .ky-verification,
+html:root body .ky-verification span,
+html:root body .ky-overall>span,
+html:root body .ky-overall,
+html:root body .rk-customer,
+html:root body .rk-score,
+html:root body .rk-kpi,
+html:root body .rk-panel,
+html:root body .rk-pill.neutral,
+html:root body .rk-th,
+html:root body .rk-num,
+html:root body .rk-total,
+html:root body .rk-donut,
+html:root body .rk-trend-empty,
+html:root body .rk-recommend,
+html:root body .el-customer,
+html:root body .el-kpi,
+html:root body .el-factor-chart i,
+html:root body .el-offer,
+html:root body .el-docs b.verified,
+html:root body .el-docs b.review,
+html:root body .el-step i,
+html:root body .profile-hero,
+html:root body .status-pill,
+html:root body .status-pill.bad,
+html:root body .status-pill.pending,
+html:root body .profile-action,
+html:root body .profile-action:hover,
+html:root body .profile-kpis>div,
+html:root body .profile-inner-tabs,
+html:root body .profile-inner-tab:hover,
+html:root body .profile-360 table,
+html:root body .profile-360 thead,
+html:root body .profile-360 tbody tr:nth-child(even),
+html:root body .profile-360 .live-empty,
+html:root body .dc-journey-dialog .new-application-header,
+html:root body .dc-journey-steps,
+html:root body .dc-journey-step i,
+html:root body .dc-journey-step.active,
+html:root body .dc-journey-step.complete i,
+html:root body .dc-journey-progress,
+html:root body .dc-journey-content,
+html:root body .dc-journey-panel,
+html:root body .dc-journey-panel input:not([type=file]):not([type=checkbox]),
+html:root body .dc-journey-panel select,
+html:root body .dc-journey-panel textarea,
+html:root body .dc-journey-panel input[type=file],
+html:root body .dc-journey-callout,
+html:root body .dc-review-grid>div,
+html:root body .dc-journey-actions,
+html:root body #slab,
+html:root body .slab-refresh,
+html:root body .slab-table th,
+html:root body .slab-table tr.total td,
+html:root body .date-filter,
+html:root body .metric.teal,
+html:root body .donut>div,
+html:root body .risk-note,
+html:root body .table-card th,
+html:root body .table-card tr.total td,
+html:root body .highlight b,
+html:root body .maturity-row .next,
+html:root body .status,
+html:root body mark,
+html:root body .orange,
+html:root body .primary-number b,
+html:root body .note,
+html:root body .risk,
+html:root body .contact-note,
+html:root body .detail-card,
+html:root body .field,
+html:root body #pipeline,
+html:root body .lp-actions button,
+html:root body .lp-icon,
+html:root body .lp-table th,
+html:root body .lp-bottom,
+html:root body .lp-bottom-icon,
+html:root body .lp-bottom-item.red .lp-bottom-icon,
+html:root body .lp-bottom-item.blue .lp-bottom-icon,
+html:root body .lp-bottom-item.orange .lp-bottom-icon,
+html:root body #repayment,
+html:root body .rm-refresh,
+html:root body .rm-refresh:hover,
+html:root body .rm-source b,
+html:root body .rm-kpi,
+html:root body .rm-table-wrap,
+html:root body .rm-table th,
+html:root body .rm-table tbody tr:hover,
+html:root body .rm-bottom,
+html:root body .customer i,
+html:root body .breakdown th,
+html:root body .bottom mark,
+html:root body .recommendation strong,
+html:root body .grid-lines,
+html:root body .closed,
+html:root body .info-box,
+html:root body .demo,
+html:root body .btn,
+html:root body .badge,
+html:root body .journeyStep,
+html:root body .journeyStep span,
+html:root body .journeyStep.current,
+html:root body .journeyStep.done,
+html:root body .wizardPanel input,
+html:root body .wizardPanel select,
+html:root body .success,
+html:root body .analysisBox,
+html:root body .approval,
+html:root body .scoreHero,
+html:root body .pipelineItem,
+html:root body .pipelineItem.complete,
+html:root body .pipelineNo,
+html:root body .dc-refresh,
+html:root body .dc-kpi-icon,
+html:root body .dc-filters select,
+html:root body .dc-summary input,
+html:root body .dc-status,
+html:root body .dc-new,
+html:root body .dc-avatar,
+html:root body .fr-refresh,
+html:root body .fr-tab,
+html:root body .fr-tab-icon,
+html:root body .fr-filter,
+html:root body .fr-kpi-icon,
+html:root body .fr-panel,
+html:root body .fr-panel th,
+html:root body iframe,
+html:root body .dc-exec-search,
+html:root body #dashboard .dc-exec-search, #reports .dc-exec-search,
+html body #dashboard .dc-exec-search, html body #reports .dc-exec-search,
+html:root body .dc-sync,
+html:root body #dashboard .dc-sync, #reports .dc-sync,
+html body #dashboard .dc-sync, html body #reports .dc-sync,
+html:root body .dc-period,
+html:root body #dashboard .dc-period, #reports .dc-period,
+html body #dashboard .dc-period, html body #reports .dc-period,
+html:root body .dc-period button,
+html:root body #dashboard .dc-period button, #reports .dc-period button,
+html body #dashboard .dc-period button, html body #reports .dc-period button,
+html:root body .dc-exec-card,
+html:root body #dashboard .dc-exec-card, #reports .dc-exec-card,
+html body #dashboard .dc-exec-card, html body #reports .dc-exec-card,
+html:root body .dc-exec-card select,
+html:root body #dashboard .dc-exec-card select, #reports .dc-exec-card select,
+html body #dashboard .dc-exec-card select, html body #reports .dc-exec-card select,
+html:root body .dc-funnel-row > div,
+html:root body #dashboard .dc-funnel-row > div, #reports .dc-funnel-row > div,
+html body #dashboard .dc-funnel-row > div, html body #reports .dc-funnel-row > div,
+html:root body .dc-collection-metrics div,
+html:root body #dashboard .dc-collection-metrics div, #reports .dc-collection-metrics div,
+html body #dashboard .dc-collection-metrics div, html body #reports .dc-collection-metrics div,
+html:root body .dc-exec-table th,
+html:root body #dashboard .dc-exec-table th, #reports .dc-exec-table th,
+html body #dashboard .dc-exec-table th, html body #reports .dc-exec-table th,
+html:root body .dc-copilot-head,
+html:root body #dashboard .dc-copilot-head, #reports .dc-copilot-head,
+html body #dashboard .dc-copilot-head, html body #reports .dc-copilot-head,
+html:root body .dc-copilot-prompts button,
+html:root body #dashboard .dc-copilot-prompts button, #reports .dc-copilot-prompts button,
+html body #dashboard .dc-copilot-prompts button, html body #reports .dc-copilot-prompts button,
+html body #reports,
+html:root body .an-refresh,
+html:root body #dashboard .an-refresh, #reports .an-refresh,
+html body #dashboard .an-refresh, html body #reports .an-refresh,
+html:root body .an-funnel,
+html:root body #dashboard .an-funnel, #reports .an-funnel,
+html body #dashboard .an-funnel, html body #reports .an-funnel,
+html:root body .an-table th,
+html:root body #dashboard .an-table th, #reports .an-table th,
+html body #dashboard .an-table th, html body #reports .an-table th,
+html:root body .an-empty,
+html:root body #dashboard .an-empty, #reports .an-empty,
+html body #dashboard .an-empty, html body #reports .an-empty,
+html:root body .dc-export-bar button, .dc-drill-btn,
+html:root body #dashboard .dc-export-bar button, .dc-drill-btn, #reports .dc-export-bar button, .dc-drill-btn,
+html body #dashboard .dc-export-bar button, .dc-drill-btn, html body #reports .dc-export-bar button, .dc-drill-btn,
+html:root body .dc-export-bar button:hover, .dc-drill-btn:hover,
+html:root body #dashboard .dc-export-bar button:hover, .dc-drill-btn:hover, #reports .dc-export-bar button:hover, .dc-drill-btn:hover,
+html body #dashboard .dc-export-bar button:hover, .dc-drill-btn:hover, html body #reports .dc-export-bar button:hover, .dc-drill-btn:hover,
+html:root body .dc-clickable:hover,
+html:root body #dashboard .dc-clickable:hover, #reports .dc-clickable:hover,
+html body #dashboard .dc-clickable:hover, html body #reports .dc-clickable:hover,
+html:root body .dc-drill-card,
+html:root body #dashboard .dc-drill-card, #reports .dc-drill-card,
+html body #dashboard .dc-drill-card, html body #reports .dc-drill-card,
+html:root body .dc-drill-head,
+html:root body #dashboard .dc-drill-head, #reports .dc-drill-head,
+html body #dashboard .dc-drill-head, html body #reports .dc-drill-head,
+html:root body .dc-drill-close,
+html:root body #dashboard .dc-drill-close, #reports .dc-drill-close,
+html body #dashboard .dc-drill-close, html body #reports .dc-drill-close,
+html:root body .dc-drill-meta > div,
+html:root body #dashboard .dc-drill-meta > div, #reports .dc-drill-meta > div,
+html body #dashboard .dc-drill-meta > div, html body #reports .dc-drill-meta > div,
+html:root body .dc-drill-table,
+html:root body #dashboard .dc-drill-table, #reports .dc-drill-table,
+html body #dashboard .dc-drill-table, html body #reports .dc-drill-table,
+html:root body .dc-drill-table th,
+html:root body #dashboard .dc-drill-table th, #reports .dc-drill-table th,
+html body #dashboard .dc-drill-table th, html body #reports .dc-drill-table th,
+html:root body .dc-drill-table tbody tr:hover,
+html:root body #dashboard .dc-drill-table tbody tr:hover, #reports .dc-drill-table tbody tr:hover,
+html body #dashboard .dc-drill-table tbody tr:hover, html body #reports .dc-drill-table tbody tr:hover,
+html:root body .dc-meta-focus,
+html:root body #dashboard .dc-meta-focus, #reports .dc-meta-focus,
+html body #dashboard .dc-meta-focus, html body #reports .dc-meta-focus,
+html:root body .dc-meta-focus:nth-child(2),
+html:root body #dashboard .dc-meta-focus:nth-child(2), #reports .dc-meta-focus:nth-child(2),
+html body #dashboard .dc-meta-focus:nth-child(2), html body #reports .dc-meta-focus:nth-child(2),
+html:root body .dc-meta-focus:nth-child(3),
+html:root body #dashboard .dc-meta-focus:nth-child(3), #reports .dc-meta-focus:nth-child(3),
+html body #dashboard .dc-meta-focus:nth-child(3), html body #reports .dc-meta-focus:nth-child(3),
+html:root body .dc-drill-hint,
+html:root body #dashboard .dc-drill-hint, #reports .dc-drill-hint,
+html body #dashboard .dc-drill-hint, html body #reports .dc-drill-hint,
+html:root body .dc-drill-table tbody tr:nth-child(2n),
+html:root body #dashboard .dc-drill-table tbody tr:nth-child(2n), #reports .dc-drill-table tbody tr:nth-child(2n),
+html body #dashboard .dc-drill-table tbody tr:nth-child(2n), html body #reports .dc-drill-table tbody tr:nth-child(2n),
+html:root body .dc-drill-table td.dc-cell-id,
+html:root body #dashboard .dc-drill-table td.dc-cell-id, #reports .dc-drill-table td.dc-cell-id,
+html body #dashboard .dc-drill-table td.dc-cell-id, html body #reports .dc-drill-table td.dc-cell-id,
+html:root body .dc-drill-table td.dc-cell-primary,
+html:root body #dashboard .dc-drill-table td.dc-cell-primary, #reports .dc-drill-table td.dc-cell-primary,
+html body #dashboard .dc-drill-table td.dc-cell-primary, html body #reports .dc-drill-table td.dc-cell-primary,
+html:root body .dc-drill-table td.dc-cell-business,
+html:root body #dashboard .dc-drill-table td.dc-cell-business, #reports .dc-drill-table td.dc-cell-business,
+html body #dashboard .dc-drill-table td.dc-cell-business, html body #reports .dc-drill-table td.dc-cell-business,
+html:root body.dc-print-drill > #dcDrillModal,
+html:root body .dc-module-launcher,
+html:root body #dashboard .dc-module-launcher, #reports .dc-module-launcher,
+html body #dashboard .dc-module-launcher, html body #reports .dc-module-launcher,
+html:root body .dc-module-card,
+html:root body #dashboard .dc-module-card, #reports .dc-module-card,
+html body #dashboard .dc-module-card, html body #reports .dc-module-card,
+html:root body .dc-module-open,
+html:root body #dashboard .dc-module-open, #reports .dc-module-open,
+html body #dashboard .dc-module-open, html body #reports .dc-module-open,
+html:root body .dcdeep-dialog,
+html:root body #dashboard .dcdeep-dialog, #reports .dcdeep-dialog,
+html body #dashboard .dcdeep-dialog, html body #reports .dcdeep-dialog,
+html:root body .dcdeep-head,
+html:root body #dashboard .dcdeep-head, #reports .dcdeep-head,
+html body #dashboard .dcdeep-head, html body #reports .dcdeep-head,
+html:root body .dcdeep-btn,
+html:root body #dashboard .dcdeep-btn, #reports .dcdeep-btn,
+html body #dashboard .dcdeep-btn, html body #reports .dcdeep-btn,
+html:root body .dcdeep-card,
+html:root body #dashboard .dcdeep-card, #reports .dcdeep-card,
+html body #dashboard .dcdeep-card, html body #reports .dcdeep-card,
+html:root body .dcdeep-tabs,
+html:root body #dashboard .dcdeep-tabs, #reports .dcdeep-tabs,
+html body #dashboard .dcdeep-tabs, html body #reports .dcdeep-tabs,
+html:root body .dcdeep-tab:hover,
+html:root body #dashboard .dcdeep-tab:hover, #reports .dcdeep-tab:hover,
+html body #dashboard .dcdeep-tab:hover, html body #reports .dcdeep-tab:hover,
+html:root body .dcdeep-table,
+html:root body #dashboard .dcdeep-table, #reports .dcdeep-table,
+html body #dashboard .dcdeep-table, html body #reports .dcdeep-table,
+html:root body .dcdeep-table th,
+html:root body #dashboard .dcdeep-table th, #reports .dcdeep-table th,
+html body #dashboard .dcdeep-table th, html body #reports .dcdeep-table th,
+html:root body .dcdeep-table tbody tr:hover,
+html:root body #dashboard .dcdeep-table tbody tr:hover, #reports .dcdeep-table tbody tr:hover,
+html body #dashboard .dcdeep-table tbody tr:hover, html body #reports .dcdeep-table tbody tr:hover,
+html:root body .dcdeep-highlight,
+html:root body #dashboard .dcdeep-highlight, #reports .dcdeep-highlight,
+html body #dashboard .dcdeep-highlight, html body #reports .dcdeep-highlight,
+html:root body .dcdeep-empty,
+html:root body #dashboard .dcdeep-empty, #reports .dcdeep-empty,
+html body #dashboard .dcdeep-empty, html body #reports .dcdeep-empty,
+html:root body .dcdeep-body ul,
+html:root body #dashboard .dcdeep-body ul, #reports .dcdeep-body ul,
+html body #dashboard .dcdeep-body ul, html body #reports .dcdeep-body ul,
+html:root body.dc-print-deep > #dcDeepModal{
+  background:var(--dc-panel)!important;
+  border-color:var(--dc-line)!important;
+  color:var(--dc-text);
+}
+
+/* ---------- legacy dark text -> light text ---------- */
+html:root body .accounting-chart:before,
+html:root body .accounting-chart:after,
+html:root body .chart-bar span,
+html:root body .application-tab,
+html:root body .summary-row,
+html:root body .repay-row,
+html:root body,
+html:root body .picker-close,
+html:root body .new-application-dialog,
+html:root body .new-application-close,
+html:root body .new-application-section h3,
+html:root body .new-application-fields label,
+html:root body .new-application-fields input,
+html:root body .new-application-fields select,
+html:root body .new-application-cancel,
+html:root body:has(.application-workspace),
+html:root body .application-workspace,
+html:root body .legend,
+html:root body .actions button,
+html:root body .toolbar button,
+html:root body .toolbar label,
+html:root body .pill,
+html:root body th,
+html:root body .foot,
+html:root body .hint,
+html:root body .note,
+html:root body .eligibility-summary b,
+html:root body #disbursementMatrix,
+html:root body .dm-refresh,
+html:root body .dm-table th,
+html:root body .dm-table td:first-child,
+html:root body .dm-table .bold,
+html:root body .dm-table .grand,
+html:root body .dm-filters select,
+html:root body .dm-filters button,
+html:root body #calendar,
+html:root body .dc-cal-head h2,
+html:root body .dc-cal-btn,
+html:root body .dc-cal-panel-head select,
+html:root body .dc-cal-table .amount,
+html:root body .dc-cal-footer,
+html:root body .dc-profile-menu button,
+html:root body:has(.funnel-workspace),
+html:root body .content.funnel-workspace,
+html:root body .funnel-workspace .page-head h1,
+html:root body .funnel-workspace .fm-context.application-context,
+html:root body .funnel-workspace .fm-context strong,
+html:root body .funnel-workspace #slab,
+html:root body .funnel-workspace .slab-head h2,
+html:root body .funnel-workspace .slab-table th,
+html:root body .funnel-workspace .dc-customer-records th,
+html:root body .funnel-workspace .fm-user-table th,
+html:root body .funnel-workspace #disbursementMatrix,
+html:root body .funnel-workspace #repayment,
+html:root body .funnel-workspace #calendar,
+html:root body .funnel-workspace #pipeline,
+html:root body .funnel-workspace #registrationUsers,
+html:root body .funnel-workspace #disbursementMatrix .dm-head h2,
+html:root body .funnel-workspace #repayment .rm-head h2,
+html:root body .funnel-workspace #calendar .dc-cal-head h2,
+html:root body .funnel-workspace #pipeline .lp-head h2,
+html:root body .funnel-workspace #registrationUsers h2,
+html:root body .funnel-workspace .rm-kpi,
+html:root body .funnel-workspace .fm-user-kpi,
+html:root body .funnel-workspace .rm-kpi strong,
+html:root body .funnel-workspace .fm-user-kpi strong,
+html:root body .funnel-workspace .dm-table th,
+html:root body .funnel-workspace .rm-table th,
+html:root body .funnel-workspace .dc-cal-table th,
+html:root body .funnel-workspace .lp-table th,
+html:root body .funnel-workspace .fm-user-table td:first-child,
+html:root body .funnel-workspace #registrationUsers table th,
+html:root body .funnel-workspace #registrationUsers table th *,
+html:root body .funnel-workspace #registrationUsers table thead th,
+html:root body .funnel-workspace #repayment table th,
+html:root body .funnel-workspace #repayment table th *,
+html:root body .funnel-workspace #disbursementMatrix table th,
+html:root body .funnel-workspace #disbursementMatrix table th *,
+html:root body .funnel-workspace #calendar table th,
+html:root body .funnel-workspace #calendar table th *,
+html:root body .funnel-workspace #pipeline table th,
+html:root body .funnel-workspace #pipeline table th *,
+html:root body .funnel-workspace #registrationUsers .fm-user-kpi,
+html:root body .funnel-workspace #registrationUsers .fm-user-kpi *,
+html:root body .grid th,
+html:root body .grid td,
+html:root body .info-cols label,
+html:root body .address label,
+html:root body .business label,
+html:root body .pep label,
+html:root body .info-cols b,
+html:root body .address b,
+html:root body .business b,
+html:root body .pep b,
+html:root body .verify b,
+html:root body .decl,
+html:root body .ct-note-box p,
+html:root body #slab,
+html:root body .slab-refresh,
+html:root body .slab-table th,
+html:root body .slab-table td:first-child,
+html:root body .slab-table .grand,
+html:root body .dc-customer-records th,
+html:root body .card h2 small,
+html:root body .card-head select,
+html:root body .portfolio li,
+html:root body .risk-note,
+html:root body .updated,
+html:root body #pipeline,
+html:root body .lp-actions button,
+html:root body .lp-legend,
+html:root body .lp-table th,
+html:root body .lp-table td,
+html:root body .rm-table td,
+html:root body .gauge-card>small,
+html:root body .stat small,
+html:root body .bar span,
+html:root body .settlement-table th,
+html:root body .wizardPanel label,
+html:root body .dc-refresh,
+html:root body .dc-title,
+html:root body .dc-panel-head h3,
+html:root body .dc-filters select,
+html:root body .dc-summary input,
+html:root body .dc-ylabels,
+html:root body .dc-xlabels,
+html:root body .dc-row,
+html:root body #reports,
+html:root body .fr-refresh,
+html:root body .fr-tab-icon,
+html:root body .fr-tab:not(.selected) b,
+html:root body .fr-filter-label,
+html:root body .fr-section-title,
+html:root body .fr-panel th,
+html:root body .fr-panel td,
+html:root body .dc-exec,
+html:root body #dashboard .dc-exec, #reports .dc-exec,
+html body #dashboard .dc-exec, html body #reports .dc-exec,
+html:root body #dashboard .dc-exec-title h1,
+html body #dashboard .dc-exec-title h1,
+html:root body #dashboard .dc-exec-card h3,
+html body #dashboard .dc-exec-card h3,
+html body #reports,
+html:root body .an-funnel-title,
+html:root body #dashboard .an-funnel-title, #reports .an-funnel-title,
+html body #dashboard .an-funnel-title, html body #reports .an-funnel-title,
+html:root body .an-table td,
+html:root body #dashboard .an-table td, #reports .an-table td,
+html body #dashboard .an-table td, html body #reports .an-table td,
+html:root body .an-table td:first-child,
+html:root body #dashboard .an-table td:first-child, #reports .an-table td:first-child,
+html body #dashboard .an-table td:first-child, html body #reports .an-table td:first-child,
+html:root body #reports .an-head h1,
+html body #reports .an-head h1,
+html:root body #reports .an-funnel-title,
+html body #reports .an-funnel-title,
+html:root body .dc-drill-meta b,
+html:root body #dashboard .dc-drill-meta b, #reports .dc-drill-meta b,
+html body #dashboard .dc-drill-meta b, html body #reports .dc-drill-meta b,
+html:root body .dc-module-heading h2,
+html:root body #dashboard .dc-module-heading h2, #reports .dc-module-heading h2,
+html body #dashboard .dc-module-heading h2, html body #reports .dc-module-heading h2,
+html:root body .dc-module-copy b,
+html:root body #dashboard .dc-module-copy b, #reports .dc-module-copy b,
+html body #dashboard .dc-module-copy b, html body #reports .dc-module-copy b,
+html:root body .dcdeep-card b,
+html:root body #dashboard .dcdeep-card b, #reports .dcdeep-card b,
+html body #dashboard .dcdeep-card b, html body #reports .dcdeep-card b{
+  color:var(--dc-text)!important;
+}
+
+/* ---------- legacy light borders -> dark borders ---------- */
+html:root body .accounting-btn,
+html:root body .accounting-panel,
+html:root body .dc-customer-records>div,
+html:root body .head-actions button,
+html:root body .head-actions button:hover,
+html:root body .application-tabs,
+html:root body .application-context,
+html:root body .settlement-btn,
+html:root body .actions button,
+html:root body input,
+html:root body select,
+html:root body textarea,
+html:root body .application-tab.active,
+html:root body .live-grid>div,
+html:root body #disbursementMatrix .dm-filters,
+html:root body #calendar .calendar-filters,
+html:root body .btn,
+html:root body .dc-refresh,
+html:root body .fr-refresh,
+html:root body .application-tab,
+html:root body .summary-tab,
+html:root body .picker-dialog,
+html:root body .picker-toolbar input,
+html:root body .picker-row,
+html:root body .new-application-dialog,
+html:root body .new-application-fields input,
+html:root body .new-application-fields select,
+html:root body .new-application-note,
+html:root body .new-application-message.error,
+html:root body .new-application-message.success,
+html:root body .new-application-cancel,
+html:root body .application-workspace .dc-export-bar button,
+html:root body .application-workspace .head-actions button,
+html:root body .application-workspace .summary-tab,
+html:root body .eligibility-360 .el-status,
+html:root body .eligibility-360 .el-panel,
+html:root body .eligibility-360 .el-offer,
+html:root body .logo,
+html:root body .actions label,
+html:root body .panel,
+html:root body .toolbar button,
+html:root body .alerts>div,
+html:root body .security,
+html:root body .toolbar,
+html:root body .toolbar input,
+html:root body .pill,
+html:root body .verified,
+html:root body .rowactions button,
+html:root body .controlcards>div,
+html:root body .application-profile-section,
+html:root body .application-profile-field input,
+html:root body .application-profile-field select,
+html:root body .application-profile-field textarea,
+html:root body .profile-edit-field input,
+html:root body .profile-edit-field select,
+html:root body .profile-edit-field textarea,
+html:root body .profile-tabs button,
+html:root body .sub-tabs button,
+html:root body .profile-tabs,
+html:root body .avatar,
+html:root body .detail-item,
+html:root body .access input,
+html:root body .form-grid input,
+html:root body .form-grid select,
+html:root body .form-grid textarea,
+html:root body .outline,
+html:root body .detail-grid>div,
+html:root body .journey-row,
+html:root body .journey-row.done,
+html:root body .process>div,
+html:root body .wstep,
+html:root body .wstep.done,
+html:root body .notice,
+html:root body .verification-card,
+html:root body .consent-card,
+html:root body .payment-card,
+html:root body .bureau-card,
+html:root body .eligibility-card,
+html:root body .verification-result .notice.error,
+html:root body .repeat-row,
+html:root body .upload-field,
+html:root body .eligibility-summary>div,
+html:root body .dm-refresh,
+html:root body .dm-table-wrap,
+html:root body .dm-table th,
+html:root body .dm-table td,
+html:root body .dm-filters,
+html:root body .dm-filters select,
+html:root body .dm-filters button,
+html:root body .dm-notes,
+html:root body .dc-cal-btn,
+html:root body .dc-cal-panel,
+html:root body .dc-cal-page,
+html:root body .dc-cal-next,
+html:root body .dc-cal-select,
+html:root body .dc-profile-menu,
+html:root body .application-tab.fm-tab,
+html:root body .fm-loading,
+html:root body .fm-empty,
+html:root body .fm-user-kpi,
+html:root body .fm-user-table,
+html:root body .funnel-workspace .fm-tabs.application-tabs,
+html:root body .funnel-workspace .fm-tabs .fm-tab,
+html:root body .funnel-workspace .fm-tabs .application-tab,
+html:root body .funnel-workspace .fm-context.application-context,
+html:root body .funnel-workspace #slab,
+html:root body .funnel-workspace .slab-refresh,
+html:root body .funnel-workspace .slab-table-wrap,
+html:root body .funnel-workspace .dc-customer-records>div,
+html:root body .funnel-workspace .slab-table td,
+html:root body .funnel-workspace #disbursementMatrix,
+html:root body .funnel-workspace #repayment,
+html:root body .funnel-workspace #calendar,
+html:root body .funnel-workspace #pipeline,
+html:root body .funnel-workspace #registrationUsers,
+html:root body .funnel-workspace .dm-kpi,
+html:root body .funnel-workspace .rm-kpi,
+html:root body .funnel-workspace .dc-cal-kpi,
+html:root body .funnel-workspace .lp-kpi,
+html:root body .funnel-workspace .fm-user-kpi,
+html:root body .funnel-workspace .slab-kpi,
+html:root body .funnel-workspace .fm-user-table,
+html:root body .funnel-workspace .dm-table-wrap,
+html:root body .funnel-workspace .rm-table-wrap,
+html:root body .funnel-workspace .dc-cal-panel,
+html:root body .funnel-workspace .lp-panel,
+html:root body .funnel-workspace .lp-table-wrap,
+html:root body .funnel-workspace .lp-bottom,
+html:root body .funnel-workspace .fm-source-badge,
+html:root body .person,
+html:root body .stat,
+html:root body .context-status b,
+html:root body .live-card,
+html:root body .live-empty,
+html:root body .cp-sidebar,
+html:root body .cp-side-grid>div,
+html:root body .cp-kpi,
+html:root body .cp-inner-tabs,
+html:root body .cp-section,
+html:root body .cp-field-grid>div,
+html:root body .cp-table-wrap,
+html:root body .cp-doc,
+html:root body .cp-empty,
+html:root body .cp-alert,
+html:root body .ct-customer,
+html:root body .ct-stat,
+html:root body .ct-card,
+html:root body .ct-mini-table,
+html:root body .ct-comm-table,
+html:root body .ct-note,
+html:root body .ct-risk-box,
+html:root body .bk-customer,
+html:root body .bk-kpi,
+html:root body .bk-panel,
+html:root body .bk-balance-cards div,
+html:root body .bk-table-wrap,
+html:root body .ky-customer,
+html:root body .ky-kpi,
+html:root body .ky-panel,
+html:root body .ky-table,
+html:root body .ky-verification,
+html:root body .ky-overall,
+html:root body .rk-customer,
+html:root body .rk-score,
+html:root body .rk-kpi,
+html:root body .rk-panel,
+html:root body .rk-table,
+html:root body .rk-recommend,
+html:root body .el-customer,
+html:root body .el-kpi,
+html:root body .el-panel,
+html:root body .el-offer,
+html:root body .el-step i,
+html:root body .profile-hero,
+html:root body .status-pill.good,
+html:root body .status-pill.bad,
+html:root body .profile-action,
+html:root body .profile-kpis>div,
+html:root body .profile-inner-tabs,
+html:root body .profile-360 .live-table-wrap,
+html:root body .profile-360 .live-empty,
+html:root body .dc-journey-panel,
+html:root body .dc-journey-panel input:not([type=file]):not([type=checkbox]),
+html:root body .dc-journey-panel select,
+html:root body .dc-journey-panel textarea,
+html:root body .dc-journey-panel input[type=file],
+html:root body .dc-journey-callout,
+html:root body .dc-review-grid>div,
+html:root body .slab-refresh,
+html:root body .slab-table-wrap,
+html:root body .slab-table th,
+html:root body .slab-table td,
+html:root body .brand,
+html:root body .date-filter,
+html:root body .card,
+html:root body .card-head select,
+html:root body .verify,
+html:root body .detail-card,
+html:root body .field,
+html:root body .lp-actions button,
+html:root body .lp-panel,
+html:root body .lp-table-wrap,
+html:root body .lp-bottom,
+html:root body .rm-refresh,
+html:root body .rm-source b,
+html:root body .rm-kpi,
+html:root body .rm-table-wrap,
+html:root body .rm-panel,
+html:root body .rm-bottom,
+html:root body .settlement-panel,
+html:root body .info-box,
+html:root body .journeyStep,
+html:root body .journeyStep.done,
+html:root body .wizardPanel input,
+html:root body .wizardPanel select,
+html:root body .analysisBox,
+html:root body .approval,
+html:root body .scoreHero,
+html:root body .pipelineItem,
+html:root body .pipelineItem.complete,
+html:root body .dc-panel,
+html:root body .dc-filters select,
+html:root body .dc-summary input,
+html:root body .fr-tab,
+html:root body .fr-filter,
+html:root body .fr-filter input,
+html:root body .fr-panel{
+  border-color:var(--dc-line)!important;
+}
+
+/* ---------- shell ---------- */
+.sidebar{
+  background:linear-gradient(180deg,#081221 0%,#050b14 100%)!important;
+  border-right:1px solid var(--dc-line)!important;
+  box-shadow:10px 0 34px rgba(0,0,0,.30)!important;
+}
+.brand{
+  background:linear-gradient(145deg,#4f8cff,#22d3ee)!important;
+  color:#04101f!important;
+  border:1px solid rgba(150,205,255,.45)!important;
+  box-shadow:0 8px 22px rgba(52,130,255,.32), inset 0 1px rgba(255,255,255,.35)!important;
+  font-weight:900!important;
+}
+.product,.nav-label,.eyebrow{color:#8ea6c8!important}
+.nav-label{letter-spacing:1.4px!important;text-transform:uppercase;font-size:9.5px!important}
+.nav{color:#a9bbd6!important}
+.nav:hover{background:rgba(79,140,255,.10)!important;color:#eaf2ff!important}
+.nav.active{
+  color:#f6faff!important;
+  background:linear-gradient(100deg,rgba(79,140,255,.30),rgba(34,211,238,.10))!important;
+  box-shadow:inset 3px 0 0 #4f8cff, 0 6px 18px rgba(35,90,190,.22)!important;
+}
+.topbar h1{color:var(--dc-heading)!important}
+
+/* ---------- forms ---------- */
+input,select,textarea{
+  background:#0b1728!important;
+  color:var(--dc-text)!important;
+  border:1px solid var(--dc-line-strong)!important;
+  border-radius:9px!important;
+}
+input::placeholder,textarea::placeholder{color:#7288a8!important}
+input:focus,select:focus,textarea:focus{
+  outline:none!important;
+  border-color:var(--dc-accent)!important;
+  box-shadow:0 0 0 3px rgba(79,140,255,.22)!important;
+}
+
+/* ---------- buttons ---------- */
+.btn,button.btn{
+  background:#0f2137!important;
+  border:1px solid var(--dc-line-strong)!important;
+  color:var(--dc-text)!important;
+  border-radius:9px!important;
+}
+.btn:hover{background:#14294266!important;border-color:rgba(34,211,238,.5)!important;color:#fff!important}
+.btn.primary,.primary,.btn-primary{
+  background:linear-gradient(135deg,#4f8cff,#2f6ff0)!important;
+  border-color:transparent!important;
+  color:#fff!important;
+  box-shadow:0 8px 20px rgba(47,111,240,.30)!important;
+}
+.btn.primary:hover,.btn-primary:hover{background:linear-gradient(135deg,#5f99ff,#3a79ff)!important}
+.btn-secondary,.outline,.secondary,button.secondary{
+  background:transparent!important;
+  color:var(--dc-text)!important;
+  border:1px solid var(--dc-line-strong)!important;
+}
+button:not(:disabled){transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+
+/* ---------- tables ---------- */
+th{
+  color:#a9bedc!important;
+  background:rgba(255,255,255,.025)!important;
+  border-bottom:1px solid var(--dc-line-strong)!important;
+}
+td{border-bottom-color:var(--dc-line)!important;color:var(--dc-text)!important}
+tbody tr:hover td{background:rgba(79,140,255,.07)!important}
+
+/* ---------- status accents (re-applied after the surface flattening) ---------- */
+.badge,.pill,.status,.status-pill,.chip,.tag{
+  background:rgba(79,140,255,.14)!important;
+  color:#a9c8ff!important;
+  border:1px solid rgba(79,140,255,.32)!important;
+}
+.badge.green,.pill.green,.chip.green,.tag.green,
+.status.ok,.status-pill.ok,.status-pill.good,.status-pill.approved,
+.badge.success,.status.success{
+  background:rgba(45,212,167,.14)!important;
+  color:#6ff0cd!important;
+  border-color:rgba(45,212,167,.34)!important;
+}
+.badge.red,.pill.red,.chip.red,.tag.red,
+.status.bad,.status.danger,.status-pill.bad,.status-pill.rejected,
+.badge.danger,.status.error{
+  background:rgba(255,107,129,.14)!important;
+  color:#ff9fae!important;
+  border-color:rgba(255,107,129,.34)!important;
+}
+.badge.amber,.pill.amber,.chip.amber,.tag.amber,
+.status.warn,.status.warning,.status-pill.pending,.status-pill.review,
+.badge.warn{
+  background:rgba(245,184,61,.14)!important;
+  color:#ffd489!important;
+  border-color:rgba(245,184,61,.34)!important;
+}
+.badge.purple,.pill.purple,.chip.purple,.tag.purple,
+.status-pill.info{
+  background:rgba(154,139,255,.16)!important;
+  color:#c4b8ff!important;
+  border-color:rgba(154,139,255,.36)!important;
+}
+
+/* KPI tiles keep a soft colour identity */
+#dashboard .dc-exec-kpi.blue,.dc-exec-kpi.blue{background:linear-gradient(160deg,rgba(79,140,255,.20),rgba(10,21,38,.9))!important}
+#dashboard .dc-exec-kpi.green,.dc-exec-kpi.green{background:linear-gradient(160deg,rgba(45,212,167,.18),rgba(10,21,38,.9))!important}
+#dashboard .dc-exec-kpi.purple,.dc-exec-kpi.purple{background:linear-gradient(160deg,rgba(154,139,255,.18),rgba(10,21,38,.9))!important}
+#dashboard .dc-exec-kpi.red,.dc-exec-kpi.red{background:linear-gradient(160deg,rgba(255,107,129,.16),rgba(10,21,38,.9))!important}
+.dc-exec-kpi{background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(10,21,38,.92))!important}
+
+/* module KPI tiles (slab / disbursement / repayment / collection / bank) */
+html:root body .slab-kpi,html:root body .dm-kpi,html:root body .rm-kpi,html:root body .cp-kpi,html:root body .bk-kpi,html:root body .fm-user-kpi,html:root body .cp-active{
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(10,21,38,.95))!important;
+  border:1px solid var(--dc-line)!important;
+  color:var(--dc-text)!important;
+}
+html:root body .slab-kpi.blue,html:root body .dm-kpi.blue,html:root body .rm-kpi.blue,html:root body .cp-kpi.blue,html:root body .bk-kpi.blue,html:root body .fm-user-kpi.blue{
+  background:linear-gradient(160deg,rgba(79,140,255,.30),rgba(10,21,38,.95))!important;
+  color:var(--dc-text)!important;
+}
+html:root body .slab-kpi.green,html:root body .dm-kpi.green,html:root body .rm-kpi.green,html:root body .cp-kpi.green,html:root body .bk-kpi.green,html:root body .fm-user-kpi.green,html:root body .cp-active.good{
+  background:linear-gradient(160deg,rgba(45,212,167,.28),rgba(10,21,38,.95))!important;
+  color:var(--dc-text)!important;
+}
+html:root body .slab-kpi.red,html:root body .dm-kpi.red,html:root body .rm-kpi.red,html:root body .cp-kpi.red,html:root body .bk-kpi.red,html:root body .fm-user-kpi.red{
+  background:linear-gradient(160deg,rgba(255,107,129,.26),rgba(10,21,38,.95))!important;
+  color:var(--dc-text)!important;
+}
+html:root body .slab-kpi.purple,html:root body .dm-kpi.purple,html:root body .rm-kpi.purple,html:root body .cp-kpi.purple,html:root body .fm-user-kpi.purple{
+  background:linear-gradient(160deg,rgba(154,139,255,.28),rgba(10,21,38,.95))!important;
+  color:var(--dc-text)!important;
+}
+html:root body .slab-kpi.dark,html:root body .dm-kpi.dark,html:root body .rm-kpi.dark,html:root body .cp-kpi.dark{
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(10,21,38,.95))!important;
+  color:var(--dc-text)!important;
+}
+
+/* ---------- cards get a premium edge ---------- */
+.panel,.card,.dc-exec-card,.dc-panel,.lp-panel,.rm-panel,.bk-panel,.el-panel,.settlement-panel,.live-card{
+  border:1px solid var(--dc-line)!important;
+  border-radius:14px!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.04)!important;
+}
+
+/* ---------- misc ---------- */
+hr{border-color:var(--dc-line)!important}
+code,pre{background:#0b1728!important;color:#cfe3ff!important;border:1px solid var(--dc-line)!important}
+h1,h2,h3,h4,h5,h6,.dc-exec-title{-webkit-text-fill-color:currentColor!important;background-clip:border-box!important}
+html body #dashboard h1,html body #dashboard h2,html body #dashboard h3,html body #dashboard h4,
+html body #reports h1,html body #reports h2,html body #reports h3,html body #reports h4{
+  color:var(--dc-heading)!important;
+  -webkit-text-fill-color:var(--dc-heading)!important;
+}
+.dc-day.due,.dc-pill.overdue,.dc-collection-metrics .danger,.dc-alert-row i.danger,
+.dc-alert-row .danger,.dc-funnel-row .danger{
+  background:rgba(255,107,129,.16)!important;
+  border-color:rgba(255,107,129,.34)!important;
+  color:#ff9fae!important;
+}
+.dc-donut::before{background:var(--dc-panel)!important}
+
+/* primary call-to-action buttons share the brand gradient */
+html:root body .dc-exec-new,html:root body .new-application-open,html:root body .new-application-btn,
+html:root body #dashboard .dc-exec-new,html:root body #reports .dc-exec-new{
+  background:linear-gradient(135deg,#4f8cff,#2f6ff0)!important;
+  color:#fff!important;
+  border:1px solid transparent!important;
+  box-shadow:0 8px 20px rgba(47,111,240,.30)!important;
+}
+
+/* empty / placeholder states */
+html:root body .state,html:root body .empty-state,html:root body .placeholder{
+  background:var(--dc-panel)!important;
+  border-color:var(--dc-line)!important;
+  color:var(--dc-text)!important;
+}
+
+/* avatars / initials chips keep a tinted dark fill */
+.context-avatar,.avatar,.dc-avatar,.user-avatar,.initials{
+  background:linear-gradient(145deg,rgba(79,140,255,.30),rgba(34,211,238,.18))!important;
+  color:#dceaff!important;
+  border:1px solid rgba(120,180,255,.35)!important;
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#050c17}
+::-webkit-scrollbar-thumb{background:rgba(126,160,206,.30);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:rgba(79,140,255,.55)}

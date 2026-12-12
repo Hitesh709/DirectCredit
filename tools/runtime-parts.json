@@ -1,0 +1,25 @@
+{
+  "surface": [
+    ".dc-exec-search", ".dc-sync", ".dc-period", ".dc-period button", ".dc-exec-card",
+    ".dc-exec-card select", ".dc-donut::before", ".dc-funnel-row > div", ".dc-collection-metrics div",
+    ".dc-exec-table th", ".dc-copilot-head", ".dc-copilot-prompts button",
+    "#reports", ".an-refresh", ".an-funnel", ".an-table th", ".an-empty",
+    ".dc-export-bar button, .dc-drill-btn", ".dc-export-bar button:hover, .dc-drill-btn:hover",
+    ".dc-clickable:hover", ".dc-drill-card", ".dc-drill-head", ".dc-drill-close",
+    ".dc-drill-meta > div", ".dc-drill-table", ".dc-drill-table th",
+    ".dc-drill-table tbody tr:hover", ".dc-meta-focus", ".dc-meta-focus:nth-child(2)",
+    ".dc-meta-focus:nth-child(3)", ".dc-drill-hint", ".dc-drill-table tbody tr:nth-child(2n)",
+    ".dc-drill-table td.dc-cell-id", ".dc-drill-table td.dc-cell-primary",
+    ".dc-drill-table td.dc-cell-business", "body.dc-print-drill > #dcDrillModal",
+    ".dc-module-launcher", ".dc-module-card", ".dc-module-open", ".dcdeep-dialog",
+    ".dcdeep-head", ".dcdeep-btn", ".dcdeep-card", ".dcdeep-tabs", ".dcdeep-tab:hover",
+    ".dcdeep-table", ".dcdeep-table th", ".dcdeep-table tbody tr:hover", ".dcdeep-highlight",
+    ".dcdeep-empty", ".dcdeep-body ul", "body.dc-print-deep > #dcDeepModal"
+  ],
+  "text": [
+    ".dc-exec", "#dashboard .dc-exec-title h1", "#dashboard .dc-exec-card h3", "#reports",
+    ".an-funnel-title", ".an-table td", ".an-table td:first-child", "#reports .an-head h1",
+    "#reports .an-funnel-title", ".dc-drill-meta b", ".dc-module-heading h2", ".dc-module-copy b",
+    ".dcdeep-card b"
+  ]
+}
