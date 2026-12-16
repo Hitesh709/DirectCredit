@@ -140,3 +140,16 @@ hr,.divider{border-color:var(--dcms-line)!important}
 .dc-support-row small{grid-column:1/-1}
 .dc-support-row .ok{color:#2360D8!important}.dc-support-row .bad{color:#B42336!important}
 @media(max-width:800px){.dc-utility-grid{grid-template-columns:1fr}.dc-utility-head{flex-direction:column}}
+
+/* Final typography scale and accent normalization */
+html body :is(.dc-exec-title h1,.an-head h1,.page-head h1,.dc-utility-head h1){font-size:25px!important;font-weight:750!important}
+html body :is(h2,.panel h2,.section-title){font-size:20px!important;font-weight:700!important}
+html body :is(h3,.panel h3,.section-head h3){font-size:16px!important;font-weight:700!important}
+html body :is(p,.page-head p,.an-head p,.dc-exec-title p,.dc-utility-head p){font-size:13px!important;line-height:1.55!important}
+html body :is(small,caption,.kpi-sub,.dc-kpi-sub,.hint,.note,.muted){font-size:12px!important;line-height:1.45!important}
+html body :is(button,.btn,input,select,textarea,label){font-size:13px!important}
+html body table :is(th,td){font-size:12px!important;line-height:1.45!important}
+html body :is(.dc-kpi-name,.dc-kpi-label,.an-card-label,.fr-kpi-label,.kpi-title){font-size:12px!important}
+html body :is(.dc-kpi-value,.an-card-value,.kpi-value,.dc-exec-kpi strong){font-size:22px!important;font-weight:750!important}
+html body :is(.greenText,.eff,.status.success,.closed,.success-text,.text-success){color:var(--dcms-sapphire)!important}
+html body :is(.status.success,.success,.badge.green,.pill.success){background:#EEF2FF!important;color:#4056D8!important;border-color:#D9E0FF!important}
