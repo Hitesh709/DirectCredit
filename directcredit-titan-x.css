@@ -290,3 +290,87 @@ html body :is(.accounting-panel,.settlement-panel,.collection-page .panel,.funne
  background:#091a2d!important;border:1px solid rgba(116,157,207,.28)!important;
  border-radius:14px!important;color:#edf4ff!important
 }
+
+
+/* FINAL PROJECT-WIDE REFERENCE SYSTEM v20261216.6
+   Explicit module selectors: the first reference card is the geometry/color standard. */
+:root{
+ --dc-ref-navy:linear-gradient(145deg,#101f33 0%,#0a1728 100%);
+ --dc-ref-blue:linear-gradient(135deg,#174b8f 0%,#0b2d59 100%);
+ --dc-ref-red:linear-gradient(135deg,#542536 0%,#251b2b 100%);
+ --dc-ref-green:linear-gradient(135deg,#07534f 0%,#0a3038 100%);
+ --dc-ref-purple:linear-gradient(135deg,#30275a 0%,#1b1d3b 100%);
+ --dc-ref-orange:linear-gradient(135deg,#4a351f 0%,#261f1b 100%);
+ --dc-ref-cyan:linear-gradient(135deg,#123b50 0%,#0b2637 100%);
+ --dc-ref-border:rgba(116,157,207,.30);
+}
+html body :is(.accounting-kpi,.settlement-kpi,.kpis>.kpi,.fm-user-kpi,.dc-exec-kpi,
+.dc-collection-metrics>div,.an-card,.loan-kpi,.repayment-kpi,.disbursement-kpi,
+.due-kpi,.pipeline-kpi,.report-kpi,.card-kpi,.summary-card,.stat-card,.metric-card){
+ min-width:0!important;min-height:88px!important;box-sizing:border-box!important;
+ padding:14px 16px!important;border:1px solid var(--dc-ref-border)!important;
+ border-radius:12px!important;box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.045)!important;
+ color:#f2f7ff!important;
+}
+html body :is(.accounting-kpi,.settlement-kpi,.kpis>.kpi,.fm-user-kpi,.dc-exec-kpi,
+.dc-collection-metrics>div,.an-card,.loan-kpi,.repayment-kpi,.disbursement-kpi,
+.due-kpi,.pipeline-kpi,.report-kpi,.card-kpi,.summary-card,.stat-card,.metric-card){
+ background:var(--dc-ref-navy)!important
+}
+html body :is(.accounting-kpi.navy,.accounting-kpi.blue,.settlement-kpi.blue,
+.kpis>.kpi.blue,.dc-exec-kpi.blue,.dc-exec-kpi.teal,.dc-exec-kpi.disbursement,
+.dc-exec-kpi.active,.fm-user-kpi:first-child){
+ background:var(--dc-ref-blue)!important
+}
+html body :is(.accounting-kpi.red,.settlement-kpi.red,.kpis>.kpi.red,
+.dc-exec-kpi.red,.dc-exec-kpi.overdue){background:var(--dc-ref-red)!important}
+html body :is(.accounting-kpi.green,.settlement-kpi.green,.kpis>.kpi.green,
+.dc-exec-kpi.green,.dc-exec-kpi.repaid){background:var(--dc-ref-green)!important}
+html body :is(.accounting-kpi.purple,.settlement-kpi.purple,.kpis>.kpi.purple,
+.dc-exec-kpi.purple){background:var(--dc-ref-purple)!important}
+html body :is(.accounting-kpi.orange,.settlement-kpi.orange,.kpis>.kpi.orange,
+.dc-exec-kpi.orange){background:var(--dc-ref-orange)!important}
+html body :is(.accounting-kpi.cyan,.settlement-kpi.cyan,.kpis>.kpi.cyan,
+.dc-exec-kpi.cyan){background:var(--dc-ref-cyan)!important}
+html body :is(.accounting-kpi,.settlement-kpi,.kpis>.kpi,.fm-user-kpi,.dc-exec-kpi,
+.dc-collection-metrics>div,.an-card) :is(.kpi-title,.kpi-value,.kpi-sub,small,strong,span,b,i){
+ color:#f2f7ff!important;text-shadow:none!important
+}
+html body :is(.accounting-kpi,.settlement-kpi,.kpis>.kpi,.fm-user-kpi,.dc-exec-kpi,
+.dc-collection-metrics>div,.an-card) :is(.kpi-title,small,.kpi-sub,span){
+ color:#bfd0e7!important
+}
+html body :is(.accounting-kpi,.settlement-kpi,.kpis>.kpi,.fm-user-kpi,.dc-exec-kpi,
+.dc-collection-metrics>div,.an-card) :is(.kpi-value,strong){
+ color:#f7faff!important;font-size:clamp(20px,1.6vw,27px)!important;font-weight:800!important
+}
+html body :is(.accounting-kpis,.settlement-kpis,.kpis,.dc-exec-kpis,.fm-user-kpis,.an-cards){
+ display:grid!important;gap:10px!important;align-items:stretch!important
+}
+html body :is(.accounting-kpis,.settlement-kpis){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html body .fm-user-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body .kpis{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body .dc-exec-kpis{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body :is(.accounting-panel,.settlement-panel,.tablepanel,.table-panel,.dc-panel,
+.dc-exec-card,.fm-view,.fm-context,.panel,.section-panel){
+ background:linear-gradient(145deg,#0b1b2e,#071526)!important;
+ border:1px solid var(--dc-ref-border)!important;border-radius:14px!important;color:#edf4ff!important
+}
+html body :is(table thead th,table th){background:#102744!important;color:#c4daf8!important}
+html body table tbody td{background:#09192c!important;color:#e1ecfb!important;border-color:rgba(116,157,207,.17)!important}
+html body table tbody tr:hover td{background:#102b4c!important}
+html body :is(h1,h2,h3,h4,.page-title,.section-title){color:#d5e5ff!important}
+html body :is(p,.subtitle,.muted,.hint,.kpi-sub){color:#a9bdd8}
+html body :is(.tab,.fm-tab,.application-tab,.profile-tab,.summary-tab){
+ background:#0a1b30!important;color:#c7d9f2!important;border:1px solid var(--dc-ref-border)!important;border-radius:10px!important
+}
+html body :is(.tab.active,.fm-tab.active,.application-tab.active,.profile-tab.active,.summary-tab.active){
+ background:var(--dc-ref-blue)!important;color:#fff!important;border-color:#397bd0!important
+}
+@media(max-width:1150px){
+ html body :is(.accounting-kpis,.settlement-kpis,.dc-exec-kpis){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html body .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ html body :is(.accounting-kpis,.settlement-kpis,.dc-exec-kpis,.fm-user-kpis,.kpis){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
