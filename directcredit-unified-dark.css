@@ -74,3 +74,38 @@ iframe{display:block;width:100%;border:0;background:transparent!important}
 @media(max-width:900px){.dc-kpis,.settlement-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dc-drill-meta{grid-template-columns:1fr!important}.dc-drill-card,.dcdeep-dialog,[role=dialog]{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important}}
 @media(max-width:650px){.content,.settlement-page,.collection-page{padding:12px!important}.page-head,.settlement-head{flex-wrap:wrap!important;gap:12px!important}.application-tabs,.fm-tabs,.profile-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dc-kpis,.settlement-kpis{grid-template-columns:1fr 1fr!important}.dc-drill-meta{grid-template-columns:1fr!important}table{display:block!important;overflow-x:auto!important;white-space:nowrap!important}}
 @media print{html,body{background:#fff!important;color:#111!important;color-scheme:light!important}.sidebar,.head-actions,.actions,.dc-drill-head button{display:none!important}.panel,.card,.settlement-panel{box-shadow:none!important;break-inside:avoid}}
+
+/* High-specificity compatibility pass for legacy page-specific component classes.
+   This block intentionally follows every legacy stylesheet in the document. */
+html:root body,html:root html{background-color:#050d1b!important;color:#edf4ff!important;color-scheme:dark!important}
+html:root #accounting,html:root #collection,html:root #settlement,html:root .accounting-page,html:root .collection-page,html:root .settlement-page,html:root .fm-content,html:root .fm-view{background:transparent!important;color:#edf4ff!important}
+html:root .accounting-kpi,html:root .settlement-kpi,html:root .kpi,html:root .accounting-panel,html:root .settlement-panel,html:root .accounting-chart,html:root .repay-summary,html:root .repay-row,html:root .accounting-bottom,html:root .settlement-grid,html:root .settlement-bottom,html:root .chart-area,html:root .summary-row,html:root .tablepanel,html:root .alerts>div,html:root .toolbar,html:root .hint,html:root .collectionBottom,html:root .fm-loading,html:root .fm-empty,html:root .fm-user-kpi,html:root .fm-user-table,html:root .fm-users-head,html:root .fm-user-table-wrap{
+ background:linear-gradient(145deg,#0c2039,#08172b)!important;color:#eaf3ff!important;border:1px solid rgba(119,169,225,.22)!important;border-radius:12px!important;box-shadow:0 10px 26px rgba(0,0,0,.18)!important
+}
+html:root .accounting-kpi,html:root .settlement-kpi,html:root .kpi,html:root .fm-user-kpi{
+ background:linear-gradient(135deg,#1557a8,#0b2b58)!important;border-color:rgba(70,151,255,.45)!important;color:#fff!important
+}
+html:root .accounting-kpi *,html:root .settlement-kpi *,html:root .kpi *,html:root .fm-user-kpi *{color:#f4f8ff!important}
+html:root .accounting-kpi .kpi-sub,html:root .settlement-kpi .kpi-sub,html:root .kpi .kpi-sub{color:#c5d9f5!important}
+html:root .accounting-btn,html:root .settlement-btn,html:root .actions button,html:root .toolbar button,html:root .pill,html:root .accounting-page button,html:root .collection-page button,html:root .settlement-page button{
+ background:linear-gradient(145deg,#102b4c,#0a1d35)!important;color:#eaf4ff!important;border:1px solid rgba(119,169,225,.25)!important;border-radius:9px!important
+}
+html:root .accounting-btn.primary,html:root .settlement-btn.primary,html:root .primary,html:root .pill.active{background:linear-gradient(120deg,#247cff,#2457d9)!important;color:#fff!important;border-color:#3c91ff!important}
+html:root .accounting-table,html:root .settlement-table,html:root .collection-page table,html:root .fm-user-table table{background:transparent!important;color:#d5e2f4!important}
+html:root .accounting-table th,html:root .settlement-table th,html:root .collection-page th,html:root .fm-user-table th{background:#102642!important;color:#c3d6ef!important;border-bottom:1px solid rgba(119,169,225,.24)!important}
+html:root .accounting-table td,html:root .settlement-table td,html:root .collection-page td,html:root .fm-user-table td{background:transparent!important;color:#d5e2f4!important;border-bottom:1px solid rgba(119,169,225,.14)!important}
+html:root .accounting-table tbody tr:hover td,html:root .settlement-table tbody tr:hover td,html:root .collection-page tbody tr:hover td,html:root .fm-user-table tbody tr:hover td{background:rgba(36,124,255,.09)!important}
+html:root .accounting-head,html:root .settlement-head,html:root .head,html:root .accounting-chart,html:root .chart-area{color:#edf4ff!important}
+html:root .accounting-kpi.navy,html:root .settlement-kpi.blue,html:root .kpi.blue{background:linear-gradient(135deg,#1557a8,#0b2b58)!important}
+html:root .accounting-kpi.green,html:root .settlement-kpi.green,html:root .kpi.green{background:linear-gradient(135deg,#087b66,#064b48)!important}
+html:root .accounting-kpi.orange,html:root .settlement-kpi.orange,html:root .kpi.orange{background:linear-gradient(135deg,#92521d,#4a2b19)!important}
+html:root .accounting-kpi.purple,html:root .settlement-kpi.purple,html:root .kpi.purple{background:linear-gradient(135deg,#5037a7,#292052)!important}
+html:root .settlement-kpi.red,html:root .kpi.red{background:linear-gradient(135deg,#a92745,#55182c)!important}
+html:root .settlement-kpi.cyan,html:root .kpi.cyan{background:linear-gradient(135deg,#087b91,#084052)!important}
+html:root .donut:after{background:#0b1c32!important;border:1px solid rgba(119,169,225,.2)!important}
+html:root .grid-lines{background:repeating-linear-gradient(to bottom,transparent 0,transparent 41px,rgba(145,173,210,.15) 42px)!important}
+html:root .chart-label,html:root .kpi-title,html:root .kpi-sub,html:root .repay-row,html:root .summary-row,html:root .hint,html:root .note,html:root .tabletitle{color:#b6c9e3!important}
+html:root .chart-label strong,html:root .kpi-value,html:root .repay-eff,html:root .eff,html:root .tabletitle strong{color:#f1f7ff!important}
+html:root .security{background:linear-gradient(145deg,#102c2b,#0a1e27)!important;border-color:rgba(36,190,150,.28)!important;color:#bff6e6!important}
+html:root .live-empty,html:root .fm-empty{background:#0b1c32!important;color:#a9bedb!important;border-color:rgba(119,169,225,.24)!important}
+html:root .accounting-page input,html:root .collection-page input,html:root .settlement-page input,html:root .fm-content input,html:root .accounting-page select,html:root .collection-page select,html:root .settlement-page select,html:root .fm-content select{background:#06162d!important;color:#edf5ff!important;border-color:rgba(87,151,226,.32)!important}
