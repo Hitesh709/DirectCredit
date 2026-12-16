@@ -102,3 +102,58 @@ tbody tr:hover td{background:rgba(36,124,255,.10)!important}
 .collection-page .kpis .kpi.blue,.collection-page .kpis .kpi.green,.collection-page .kpis .kpi.orange,.collection-page .kpis .kpi.red,.collection-page .kpis .kpi.purple,.collection-page .kpis .kpi.navy,
 .settlement-page .settlement-kpi.blue,.settlement-page .settlement-kpi.green,.settlement-page .settlement-kpi.orange,.settlement-page .settlement-kpi.red,.settlement-page .settlement-kpi.purple{background:var(--dc-kpi-bg)!important}
 .profile-page .metric.blue,.profile-page .metric.green,.profile-page .metric.purple,.profile-page .metric.orange,.profile-page .metric.cyan{background:var(--dc-kpi-bg)!important;color:#f2f7ff!important;border:1px solid rgba(75,151,255,.34)!important;border-radius:14px!important}
+
+
+/* === MASTER KPI / SUMMARY CARD SYSTEM — reference image standard === */
+:root{
+ --dc-card-navy:linear-gradient(135deg,#111e31 0%,#0b1728 100%);
+ --dc-card-blue:linear-gradient(135deg,#123d78 0%,#0b2d59 100%);
+ --dc-card-red:linear-gradient(135deg,#402333 0%,#211a2b 100%);
+ --dc-card-teal:linear-gradient(135deg,#064b4b 0%,#092d36 100%);
+ --dc-card-purple:linear-gradient(135deg,#30265b 0%,#1b1c3b 100%);
+ --dc-card-border:rgba(112,151,199,.24);
+}
+.kpi,.kpi-card,.stat-card,.metric-card,.summary-card,.dashboard-card,.metric,
+.accounting-kpi,.settlement-kpi,.collection-kpi,.fm-kpi,.dc-kpi,.dc-exec-kpi,
+.loan-kpi,.repayment-kpi,.disbursement-kpi,.due-kpi,.pipeline-kpi,.report-kpi,.card-kpi,
+.an-card,.dc-exec-card,.dc-collection-metrics>div,.dc-panel .metric,.dc-metric,
+[class*="summary-card"],[class*="stat-card"],[class*="kpi-card"]{
+ box-sizing:border-box!important;min-width:0;border:1px solid var(--dc-card-border)!important;
+ border-radius:12px!important;color:#f2f7ff!important;
+ box-shadow:0 7px 20px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.045)!important;
+}
+.kpi,.kpi-card,.stat-card,.metric-card,.summary-card,.dashboard-card,.metric,
+.accounting-kpi,.settlement-kpi,.collection-kpi,.fm-kpi,.dc-kpi,.dc-exec-kpi,
+.loan-kpi,.repayment-kpi,.disbursement-kpi,.due-kpi,.pipeline-kpi,.report-kpi,.card-kpi,
+.an-card,.dc-exec-card,.dc-collection-metrics>div,.dc-metric,
+[class*="summary-card"],[class*="stat-card"],[class*="kpi-card"]{background:var(--dc-card-navy)!important}
+.kpi.blue,.kpi-card.blue,.stat-card.blue,.metric.blue,.accounting-kpi.blue,.settlement-kpi.blue,
+.an-card.blue,.dc-exec-kpi.blue,.dc-exec-kpi.disbursement,.dc-exec-kpi.active,
+.kpi.active,.metric.active,.status-active{background:var(--dc-card-blue)!important}
+.kpi.red,.kpi-card.red,.stat-card.red,.metric.red,.accounting-kpi.red,.settlement-kpi.red,
+.an-card.red,.dc-exec-kpi.red,.dc-exec-kpi.overdue,.kpi.overdue,.metric.overdue,
+.status-overdue{background:var(--dc-card-red)!important}
+.kpi.green,.kpi-card.green,.stat-card.green,.metric.green,.accounting-kpi.green,.settlement-kpi.green,
+.an-card.green,.dc-exec-kpi.green,.dc-exec-kpi.repaid,.kpi.repaid,.metric.repaid,
+.status-repaid{background:var(--dc-card-teal)!important}
+.kpi.purple,.kpi-card.purple,.stat-card.purple,.metric.purple,.accounting-kpi.purple,
+.settlement-kpi.purple,.an-card.purple,.dc-exec-kpi.purple{background:var(--dc-card-purple)!important}
+.kpi.orange,.kpi-card.orange,.stat-card.orange,.metric.orange,.accounting-kpi.orange,
+.settlement-kpi.orange,.an-card.orange,.dc-exec-kpi.orange{background:linear-gradient(135deg,#44331d,#211d19)!important}
+.kpi.cyan,.metric.cyan,.settlement-kpi.cyan,.an-card.cyan{background:linear-gradient(135deg,#123b50,#0b2637)!important}
+.kpi *, .kpi-card *, .stat-card *, .metric-card *, .summary-card *, .dashboard-card *,
+.metric *, .accounting-kpi *, .settlement-kpi *, .collection-kpi *, .fm-kpi *,
+.dc-kpi *, .dc-exec-kpi *, .loan-kpi *, .repayment-kpi *, .disbursement-kpi *,
+.due-kpi *, .pipeline-kpi *, .report-kpi *, .card-kpi *, .an-card *{
+ color:#f1f6ff!important;text-shadow:none!important
+}
+.kpi small,.kpi-card small,.stat-card small,.metric-card small,.summary-card small,
+.dashboard-card small,.metric small,.accounting-kpi small,.settlement-kpi small,
+.an-card .an-card-label,.dc-exec-kpi small{color:#b9c9df!important}
+.kpi strong,.kpi-card strong,.stat-card strong,.metric-card strong,.summary-card strong,
+.dashboard-card strong,.metric strong,.accounting-kpi strong,.settlement-kpi strong,
+.an-card .an-card-value{color:#f5f8ff!important}
+.accounting-kpis,.settlement-kpis,.kpis,.dc-exec-kpis,.an-cards{gap:10px!important}
+.accounting-kpi,.settlement-kpi,.kpi,.dc-exec-kpi,.an-card{min-height:86px!important}
+.accounting-kpi,.settlement-kpi,.kpi{padding:12px 14px!important}
+.an-card{height:92px!important;padding:12px 14px!important}
