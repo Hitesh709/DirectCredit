@@ -51,3 +51,32 @@ tbody tr:hover td{background:rgba(36,124,255,.10)!important}
 .journeyStep.current{background:rgba(36,124,255,.18)!important;border-color:#398cff!important;color:#cce5ff!important}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#040c19}::-webkit-scrollbar-thumb{background:#24466f;border-radius:8px}::-webkit-scrollbar-thumb:hover{background:#2d8acb}
 @media(max-width:760px){.main{padding:14px!important}.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dc-exec-head{flex-wrap:wrap}.dc-exec-search{width:100%}}
+
+/* Accounting: uniform TITAN X KPI tiles and matching panel corners */
+.accounting-page{font-family:Inter,Arial,sans-serif!important;color:var(--tx-text)!important}
+.accounting-head h2{color:#b9d4ff!important}.accounting-head p{color:var(--tx-muted)!important}
+.accounting-kpis .accounting-kpi,.accounting-kpi.navy,.accounting-kpi.green,.accounting-kpi.blue,.accounting-kpi.orange,.accounting-kpi.purple{
+ background:linear-gradient(135deg,#123d78 0%,#0b2a55 55%,#081d3a 100%)!important;
+ color:#f2f7ff!important;border:1px solid rgba(75,151,255,.34)!important;
+ border-radius:14px!important;box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08)!important
+}
+.accounting-kpi .kpi-title,.accounting-kpi .kpi-value,.accounting-kpi .kpi-sub{color:#f2f7ff!important}
+.accounting-kpi .kpi-icon{border-color:rgba(190,220,255,.8)!important;background:rgba(36,124,255,.18)!important}
+.accounting-panel,.accounting-bottom>*,.accounting-grid>*{background:linear-gradient(145deg,#081a33,#061326)!important;border:1px solid var(--tx-border)!important;border-radius:14px!important;color:var(--tx-text)!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important}
+.accounting-panel h3{color:#b9d4ff!important}
+.accounting-chart{border-color:rgba(100,155,220,.35)!important}
+.accounting-chart:before,.accounting-chart:after,.chart-label,.chart-legend{color:#9db5d4!important}
+.chart-bar{background:linear-gradient(180deg,#38a0ff,#1859d8)!important;border-radius:5px 5px 0 0!important}
+.chart-bar span{color:#e6f2ff!important}
+.accounting-table th{background:#0b2341!important;color:#a9c8ee!important;border-color:var(--tx-border)!important}
+.accounting-table td{background:#07182f!important;color:#dceaff!important;border-color:rgba(86,133,191,.18)!important}
+.accounting-table td.green-text{color:#62e4bb!important}.accounting-table td.blue-text{color:#9bcaff!important}.accounting-table td.red-text{color:#ff8297!important}.accounting-table td.orange-text{color:#ffd08a!important}
+.repay-row{border-color:rgba(86,133,191,.2)!important;color:#dceaff!important}.repay-row strong{color:#c5dcff!important}
+.outstanding-total{background:#102e55!important;color:#eaf4ff!important;border:1px solid var(--tx-border)!important}
+.outstanding-total small,.outstanding-total strong{color:#eaf4ff!important}
+.repay-report{background:#0d2c54!important;color:#dcecff!important;border-color:#398cff!important}
+.accounting-foot{color:#91a7c5!important}
+.dc-customer-records>div{background:#06162b!important;border-color:var(--tx-border)!important}
+.dc-customer-records th{background:#0b2341!important;color:#a9c8ee!important;border-color:var(--tx-border)!important}
+.dc-customer-records td,.dc-customer-records tbody tr,.dc-customer-records tbody tr:nth-child(even){background:#07182f!important;color:#dceaff!important;border-color:rgba(86,133,191,.18)!important}
+.dc-customer-records tbody tr:hover{background:#0c2a50!important}
