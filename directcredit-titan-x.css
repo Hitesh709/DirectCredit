@@ -80,3 +80,25 @@ tbody tr:hover td{background:rgba(36,124,255,.10)!important}
 .dc-customer-records th{background:#0b2341!important;color:#a9c8ee!important;border-color:var(--tx-border)!important}
 .dc-customer-records td,.dc-customer-records tbody tr,.dc-customer-records tbody tr:nth-child(even){background:#07182f!important;color:#dceaff!important;border-color:rgba(86,133,191,.18)!important}
 .dc-customer-records tbody tr:hover{background:#0c2a50!important}
+
+/* PROJECT-WIDE TITAN X CARD SYSTEM — same blue KPI treatment on every admin module */
+:root{--dc-kpi-bg:linear-gradient(135deg,#123d78 0%,#0b2a55 56%,#081d3a 100%)}
+.kpi,.kpi-card,.stat-card,.metric-card,.summary-card,.dashboard-card,.metric,.accounting-kpi,.settlement-kpi,.collection-kpi,.fm-kpi,.dc-kpi,.dc-exec-kpi,.loan-kpi,.repayment-kpi,.disbursement-kpi,.due-kpi,.pipeline-kpi,.report-kpi,.card-kpi{
+ background:var(--dc-kpi-bg)!important;color:#f2f7ff!important;
+ border:1px solid rgba(75,151,255,.34)!important;border-radius:14px!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08)!important
+}
+.kpi *, .kpi-card *, .stat-card *, .metric-card *, .summary-card *, .dashboard-card *, .metric *, .settlement-kpi *, .collection-kpi *, .fm-kpi *, .dc-kpi *, .dc-exec-kpi *, .loan-kpi *, .repayment-kpi *, .disbursement-kpi *, .due-kpi *, .pipeline-kpi *, .report-kpi *, .card-kpi{color:#f2f7ff!important}
+.kpi small,.kpi-card small,.stat-card small,.metric-card small,.summary-card small,.dashboard-card small,.metric small,.dc-exec-kpi small{color:#b9d3f2!important}
+.kpi .muted,.kpi-card .muted,.stat-card .muted,.metric-card .muted{color:#a8c2e3!important}
+.collection-page,.settlement-page,.profile-page,.application-page,.reports-page,.accounting-page{background:transparent!important;color:#edf5ff!important}
+.collection-page .head h2,.settlement-head h2,.profile-page h1,.page-head h1,.collection-page h3,.settlement-page h3{color:#c5dcff!important}
+.collection-page .head p,.settlement-head p,.profile-page p,.page-head p{color:#91a7c5!important}
+.collection-page .panel,.collection-page section,.settlement-page .panel,.settlement-page section,.profile-page .panel,.profile-page .section,.profile-page .detail-panel,.profile-page .table-panel,.profile-page .customer-card,.profile-page .summary,.profile-page .latest,.profile-page .loan-details,.profile-page .docs{
+ background:linear-gradient(145deg,#081a33,#061326)!important;border:1px solid var(--tx-border)!important;border-radius:14px!important;color:#edf5ff!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important
+}
+.collection-page table th,.settlement-page table th,.profile-page table th{background:#0b2341!important;color:#a9c8ee!important;border-color:var(--tx-border)!important}
+.collection-page table td,.settlement-page table td,.profile-page table td{background:#07182f!important;color:#dceaff!important;border-color:rgba(86,133,191,.18)!important}
+.collection-page .kpis .kpi.blue,.collection-page .kpis .kpi.green,.collection-page .kpis .kpi.orange,.collection-page .kpis .kpi.red,.collection-page .kpis .kpi.purple,.collection-page .kpis .kpi.navy,
+.settlement-page .settlement-kpi.blue,.settlement-page .settlement-kpi.green,.settlement-page .settlement-kpi.orange,.settlement-page .settlement-kpi.red,.settlement-page .settlement-kpi.purple{background:var(--dc-kpi-bg)!important}
+.profile-page .metric.blue,.profile-page .metric.green,.profile-page .metric.purple,.profile-page .metric.orange,.profile-page .metric.cyan{background:var(--dc-kpi-bg)!important;color:#f2f7ff!important;border:1px solid rgba(75,151,255,.34)!important;border-radius:14px!important}
