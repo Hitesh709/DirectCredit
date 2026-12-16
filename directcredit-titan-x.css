@@ -256,3 +256,37 @@ html body{background:var(--dc-ui-bg);color:var(--dc-ui-text)}
 @media(max-width:560px){
  :where(.kpis,.accounting-kpis,.settlement-kpis,.dc-exec-kpis,.an-cards,.metrics,.live-grid){grid-template-columns:1fr!important}
 }
+
+
+/* High-specificity final override: wins against module CSS and runtime-injected styles. */
+html body :is(.kpi,.kpi-card,.stat-card,.metric-card,.summary-card,.dashboard-card,.metric,
+.accounting-kpi,.settlement-kpi,.collection-kpi,.fm-kpi,.dc-kpi,.dc-exec-kpi,.loan-kpi,
+.repayment-kpi,.disbursement-kpi,.due-kpi,.pipeline-kpi,.report-kpi,.card-kpi,.an-card,
+.lp-kpi,.dm-kpi,.slab-kpi,.rm-kpi,.fr-kpi){
+ background:linear-gradient(145deg,#101f33 0%,#0a1728 100%)!important;
+ border:1px solid rgba(116,157,207,.30)!important;border-radius:12px!important;
+ color:#edf4ff!important;box-shadow:0 8px 22px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.05)!important
+}
+html body :is(.kpi,.kpi-card,.stat-card,.metric-card,.summary-card,.dashboard-card,.metric,
+.accounting-kpi,.settlement-kpi,.collection-kpi,.fm-kpi,.dc-kpi,.dc-exec-kpi,.loan-kpi,
+.repayment-kpi,.disbursement-kpi,.due-kpi,.pipeline-kpi,.report-kpi,.card-kpi,.an-card,
+.lp-kpi,.dm-kpi,.slab-kpi,.rm-kpi,.fr-kpi).blue,
+html body :is(.kpi,.metric,.dc-exec-kpi,.an-card,.lp-kpi,.dm-kpi,.slab-kpi,.rm-kpi).active{
+ background:linear-gradient(135deg,#174b8f 0%,#0b2d59 100%)!important
+}
+html body :is(.kpi,.metric,.dc-exec-kpi,.an-card,.lp-kpi,.dm-kpi,.slab-kpi,.rm-kpi).red,
+html body :is(.kpi,.metric,.dc-exec-kpi).overdue{background:linear-gradient(135deg,#542536,#251b2b)!important}
+html body :is(.kpi,.metric,.dc-exec-kpi,.an-card,.lp-kpi,.dm-kpi,.slab-kpi,.rm-kpi).green,
+html body :is(.kpi,.metric,.dc-exec-kpi).repaid{background:linear-gradient(135deg,#07534f,#0a3038)!important}
+html body :is(.kpi,.metric,.dc-exec-kpi,.an-card,.lp-kpi,.dm-kpi,.slab-kpi,.rm-kpi).purple{background:linear-gradient(135deg,#30275a,#1b1d3b)!important}
+html body :is(.kpi,.metric,.dc-exec-kpi,.an-card,.lp-kpi,.dm-kpi,.slab-kpi,.rm-kpi).orange{background:linear-gradient(135deg,#4a351f,#261f1b)!important}
+html body #accounting .accounting-kpi,html body #settlement .settlement-kpi,
+html body .collection-page .kpis .kpi,html body .funnel-workspace .fm-kpi,
+html body #dashboard .dc-exec-kpi,html body #reports .an-card{
+ border-radius:12px!important;min-height:86px!important
+}
+html body :is(.accounting-panel,.settlement-panel,.collection-page .panel,.funnel-workspace .fm-view,
+.profile-page .panel,.profile-page .section,.profile-page .detail-panel,.profile-page .table-panel){
+ background:#091a2d!important;border:1px solid rgba(116,157,207,.28)!important;
+ border-radius:14px!important;color:#edf4ff!important
+}
