@@ -1,0 +1,53 @@
+/* DirectCredit — TITAN X dark fintech theme. Visual-only; preserves workflows and data behavior. */
+:root{color-scheme:dark;--tx-bg:#030916;--tx-sidebar:#061226;--tx-panel:#071a33;--tx-panel2:#0a2040;--tx-border:rgba(66,151,255,.24);--tx-blue:#247cff;--tx-cyan:#23c9ed;--tx-text:#edf5ff;--tx-muted:#91a7c5;--tx-green:#16c79a;--tx-red:#fb5474;--tx-amber:#f5ad42}
+html,body{min-height:100%;background:radial-gradient(ellipse at 76% -10%,rgba(27,93,190,.20),transparent 40%),linear-gradient(180deg,#030916,#050d1d 65%,#030916)!important;color:var(--tx-text)!important}
+body{color-scheme:dark}
+.sidebar,#adminSidebar{background:linear-gradient(180deg,#07172e 0%,#040b18 100%)!important;border-right:1px solid var(--tx-border)!important;box-shadow:10px 0 32px rgba(0,0,0,.25)!important}
+.brand,.logo,.dc-logo{background:linear-gradient(140deg,#267bff,#3155dc)!important;color:#fff!important;border:1px solid rgba(110,178,255,.35)!important;box-shadow:0 0 22px rgba(36,124,255,.28)!important}
+.product,.nav-label,.eyebrow,.sidebar small{color:#829cbe!important}
+.nav,.sidebar a,.sidebar button{color:#a8bbd5!important}
+.nav:hover,.nav.active,.sidebar .active{color:#f5f9ff!important;background:linear-gradient(100deg,rgba(36,124,255,.28),rgba(35,201,237,.06))!important;box-shadow:inset 3px 0 #36a4ff,0 0 18px rgba(36,124,255,.08)!important}
+.main,.page,.content,.fm-content{background:transparent!important;color:var(--tx-text)!important}
+h1,h2,h3,h4,h5,strong,b,.page-title{color:#f1f7ff!important}
+p,small,label,.muted,.subtitle,.description{color:var(--tx-muted)!important}
+.panel,.card,.wizardPanel,.approval,.scoreHero,.analysisBox,.pipelineItem,.journeyStep,.topbar,.sectionHead,.cards>*,.dc-exec-panel,.dc-exec-kpi,.dc-exec-chart,.dc-exec-table-wrap,.fm-view>div,.fm-context,.application-context,.dc-customer-records,.dcdeep-dialog,.dcdeep-card{background:linear-gradient(145deg,rgba(8,25,49,.98),rgba(4,14,29,.99))!important;border:1px solid var(--tx-border)!important;border-radius:14px!important;color:var(--tx-text)!important;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.025)!important}
+.dc-exec{background:transparent!important;color:var(--tx-text)!important}
+.dc-exec-head{border-color:var(--tx-border)!important}
+.dc-exec-title h1,.dc-exec-toolbar strong,.dc-exec-user b{color:#f1f7ff!important}
+.dc-exec-title small,.dc-exec-title p,.dc-exec-user small{color:var(--tx-muted)!important}
+.dc-exec-search,.dc-sync,.dc-exec-search input{background:#06162d!important;color:var(--tx-text)!important;border-color:var(--tx-border)!important}
+.dc-exec-avatar{background:rgba(36,124,255,.18)!important;color:#9bc8ff!important}
+input,select,textarea,.form-control{background:#06162d!important;color:#edf5ff!important;border:1px solid rgba(87,151,226,.32)!important;border-radius:9px!important}
+input::placeholder,textarea::placeholder{color:#7088aa!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(36,124,255,.28)!important;border-color:#2f8cff!important}
+button,.btn{border-radius:9px}
+button:not(.nav):not(.fm-tab),.btn{background:linear-gradient(145deg,#0b2343,#081a33)!important;color:#eaf4ff!important;border:1px solid var(--tx-border)!important}
+button.primary,.btn.primary,.dc-exec-new,.head-actions button,.fm-refresh,.primary{background:linear-gradient(120deg,#247cff,#2457d9)!important;color:#fff!important;border-color:#3c91ff!important;box-shadow:0 5px 18px rgba(36,124,255,.2)!important}
+button:hover,.btn:hover{border-color:rgba(35,201,237,.6)!important}
+.badge,.pill{background:rgba(36,124,255,.15)!important;color:#a9d2ff!important;border:1px solid rgba(36,124,255,.28)!important}
+.success,.status.ok,.badge.green{background:rgba(22,199,154,.14)!important;color:#6ce8c6!important;border-color:rgba(22,199,154,.3)!important}
+.status.warn{background:rgba(245,173,66,.14)!important;color:#ffd18a!important}
+table,.dc-exec table,.dcdeep-table{background:rgba(5,17,34,.7)!important;color:#dceaff!important;border-color:var(--tx-border)!important}
+thead,th,.dcdeep-table th{background:#0b2341!important;color:#9fc4ed!important;border-color:var(--tx-border)!important}
+td,.dcdeep-table td{background:rgba(6,20,39,.78)!important;color:#d8e6fa!important;border-color:rgba(86,133,191,.16)!important}
+tbody tr:hover td{background:rgba(36,124,255,.10)!important}
+.dc-exec-kpi,.dc-exec-kpi *{color:#eef6ff!important}
+.dc-exec-kpi small,.dc-exec-kpi span{color:#9ab0ce!important}
+.dc-exec-kpi strong{font-size:clamp(20px,2vw,28px)!important;color:#f5f9ff!important}
+.fm-tabs,.application-tabs{background:#06162b!important;border-color:var(--tx-border)!important}
+.fm-tabs .fm-tab,.application-tabs .application-tab{background:#091d37!important;color:#a9bfdc!important;border-color:var(--tx-border)!important}
+.fm-tabs .fm-tab.active,.application-tabs .application-tab.active{background:linear-gradient(120deg,rgba(36,124,255,.24),rgba(35,201,237,.10))!important;color:#d9edff!important;border-color:#398cff!important;box-shadow:inset 0 -2px #398cff,0 0 18px rgba(36,124,255,.12)!important}
+.fm-context strong,.fm-context b{color:#edf5ff!important}
+.fm-context small,.fm-context span{color:#91a7c5!important}
+.dcdeep{background:rgba(2,8,20,.76)!important;backdrop-filter:blur(7px)!important}
+.dcdeep-dialog{background:linear-gradient(145deg,#081a33,#041020)!important;border-color:rgba(74,150,255,.3)!important}
+.dcdeep-head{background:linear-gradient(120deg,#0b2342,#07162b)!important;border-color:var(--tx-border)!important}
+.dcdeep-head h2,.dcdeep-card b{color:#f0f6ff!important}
+.dcdeep-card small,.dcdeep-body>p{color:#91a7c5!important}
+.dcdeep-table th{background:#0b2341!important;color:#9fc4ed!important}
+.dcdeep-table td{background:#06162b!important;color:#d9e8fb!important}
+.dcdeep-btn{background:#0b2342!important;color:#e8f3ff!important;border-color:var(--tx-border)!important}
+.journeyStep{background:#081b34!important;border-color:var(--tx-border)!important;color:#9eb8d9!important}
+.journeyStep.current{background:rgba(36,124,255,.18)!important;border-color:#398cff!important;color:#cce5ff!important}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#040c19}::-webkit-scrollbar-thumb{background:#24466f;border-radius:8px}::-webkit-scrollbar-thumb:hover{background:#2d8acb}
+@media(max-width:760px){.main{padding:14px!important}.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dc-exec-head{flex-wrap:wrap}.dc-exec-search{width:100%}}
