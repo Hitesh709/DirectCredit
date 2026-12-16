@@ -105,13 +105,17 @@
     try{
       let reporting=null;
       if(window.DirectCreditData?.reporting)reporting=await window.DirectCreditData.reporting({force:true});
-      rows=mergeDemo(buildRows(reporting));
+      rows=buildRows(reporting);
+      // Demo customers are only a fallback for an explicitly demo/empty dataset.
+      // Never append synthetic demo people to a live portfolio.
+      if(reporting?.source==='demo' || !rows.length) rows=mergeDemo(rows);
       setSummary(reporting||{});
       renderList();
     }catch(e){
-      rows=mergeDemo([]);
-      setSummary({applications:rows.length});
-      renderList();
+      rows=[];
+      setSummary({applications:0});
+      list.innerHTML='<div class="picker-empty">Applications could not be loaded. Check the administrator session and API connection, then refresh.</div>';
+      count.textContent='Unavailable';
       console.error('Applications summary load failed:',e);
     }
   }
