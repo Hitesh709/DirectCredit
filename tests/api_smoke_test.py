@@ -120,3 +120,27 @@ def test_tasks_16_to_20_address_proof_completion_and_admin_sync():
         assert admin_view.json()["residence_ownership"] == "owned"
         assert client.patch(f"/api/services/customer-profile/{customer_id}/address-residence", json={"address":"No Auth"}).status_code == 401
         assert client.post(f"/api/services/customer-profile/{customer_id}/residence-proof", json={"file_name":"unauth.pdf"}).status_code == 401
+
+
+def test_admin_settlement_quote_approve_complete_flow():
+    with TestClient(app) as client:
+        registration = client.post("/api/services/api/auth/customer-register", json={"name":"Settlement Smoke","mobile":"9000000021","password":"settlement-smoke-password-21","occupation":"Business"})
+        assert registration.status_code == 200
+        customer_id = registration.json()["customer"]["id"]
+        customer_headers = {"Authorization": f"Bearer {registration.json()['access_token']}"}
+        admin_headers = {"Authorization": "Bearer smoke-admin-token"}
+        loan = client.post("/api/loans", headers=customer_headers, json={"customer_id":customer_id,"requested_amount":10000,"tenure_months":6})
+        assert loan.status_code == 200
+        loan_id = loan.json()["id"]
+        assert client.get(f"/api/services/settlement/loan/{loan_id}/quote").status_code == 401
+        quote_preview = client.get(f"/api/services/settlement/loan/{loan_id}/quote", headers=admin_headers)
+        assert quote_preview.status_code == 200
+        assert quote_preview.json()["outstanding_principal"] > 0
+        quote = client.post(f"/api/services/settlement/loan/{loan_id}/quote", headers=admin_headers, json={"settlement_type":"partial_settlement","proposed_amount":7000,"reason":"CI workflow test"})
+        assert quote.status_code == 200 and quote.json()["status"] == "quoted"
+        settlement_id = quote.json()["settlement_id"]
+        approved = client.post(f"/api/services/settlement/{settlement_id}/approve", headers=admin_headers)
+        assert approved.status_code == 200 and approved.json()["status"] == "approved"
+        completed = client.post(f"/api/services/settlement/{settlement_id}/complete", headers=admin_headers, json={"amount":7000,"reference":"CI-SETTLEMENT-21","method":"bank_transfer"})
+        assert completed.status_code == 200 and completed.json()["loan_status"] == "closed"
+        assert client.post(f"/api/services/settlement/{settlement_id}/complete", headers=admin_headers, json={"amount":7000,"reference":"CI-SETTLEMENT-21","method":"bank_transfer"}).status_code == 409
