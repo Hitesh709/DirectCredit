@@ -35,7 +35,7 @@ def test_foundation_smoke_flow():
         body = login.json(); token = body["access_token"]; refresh_token = body["refresh_token"]
         assert body["customer"]["id"] == customer_id
         assert "password_hash" not in body["customer"]
-        assert client.post("/api/services/api/auth/customer-mobile-login", json={"mobile": "9000000099"}).status_code == 404
+        assert client.post("/api/services/api/auth/customer-mobile-login", json={"mobile": "9000000099"}).status_code == 410
         headers = {"Authorization": f"Bearer {token}"}
         assert client.get("/api/customer/me", headers=headers).json()["id"] == customer_id
         session = client.get("/api/services/api/auth/customer-session", headers=headers)
@@ -74,7 +74,7 @@ def test_tasks_13_to_15_registration_and_profile_updates():
         body = registration.json(); customer = body["customer"]; customer_id = customer["id"]
         assert body["registered"] is True and body["auth_method"] == "mobile_direct"
         assert customer["customer_code"].startswith("CUST")
-        assert client.post("/api/services/api/auth/customer-register", json={"name":"Duplicate","mobile":"9000000013"}).status_code == 409
+        assert client.post("/api/services/api/auth/customer-register", json={"name":"Duplicate","mobile":"9000000013","password":"x"*10}).status_code == 409
         login = client.post("/api/services/api/auth/customer-mobile-password-login", json={"mobile":"9000000013","password":"smoke-test-password-13"})
         assert login.status_code == 200 and login.json()["customer"]["id"] == customer_id
         headers={"Authorization":f"Bearer {login.json()['access_token']}"}
