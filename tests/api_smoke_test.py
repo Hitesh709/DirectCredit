@@ -144,3 +144,18 @@ def test_admin_settlement_quote_approve_complete_flow():
         completed = client.post(f"/api/services/settlement/{settlement_id}/complete", headers=admin_headers, json={"amount":7000,"reference":"CI-SETTLEMENT-21","method":"bank_transfer"})
         assert completed.status_code == 200 and completed.json()["loan_status"] == "closed"
         assert client.post(f"/api/services/settlement/{settlement_id}/complete", headers=admin_headers, json={"amount":7000,"reference":"CI-SETTLEMENT-21","method":"bank_transfer"}).status_code == 409
+
+
+def test_admin_document_and_audit_routes_enforce_role_access():
+    with TestClient(app) as client:
+        registration = client.post("/api/services/api/auth/customer-register", json={"name":"RBAC Smoke","mobile":"9000000022","password":"rbac-smoke-password-22","occupation":"Business"})
+        assert registration.status_code == 200
+        customer_headers = {"Authorization": f"Bearer {registration.json()['access_token']}"}
+        admin_headers = {"Authorization": "Bearer smoke-admin-token"}
+        assert client.get("/api/services/documents/admin/master").status_code == 401
+        assert client.get("/api/services/documents/admin/master", headers=customer_headers).status_code == 403
+        assert client.patch("/api/services/documents/admin/1/verification", json={"verification_status":"verified"}).status_code == 401
+        assert client.get("/api/audit/events").status_code == 401
+        assert client.get("/api/audit/events", headers=customer_headers).status_code == 403
+        assert client.get("/api/audit/events", headers=admin_headers).status_code == 200
+        assert client.get("/api/services/documents/admin/master", headers=admin_headers).status_code == 200
