@@ -26,10 +26,11 @@ def test_foundation_smoke_flow():
         assert version.json()["version"] == "0.8.0"
         invalid = client.post("/api/loans", json={"customer_id": 999, "requested_amount": 20000, "tenure_months": 6})
         assert invalid.status_code == 401
-        created = client.post("/api/customers", json={"name": "Smoke Customer", "mobile": "9000000001", "occupation": "Business"})
-        assert created.status_code == 200
-        customer_id = created.json()["id"]
-        login = client.post("/api/services/api/auth/customer-mobile-login", json={"mobile": "9000000001"})
+        registration = client.post("/api/services/api/auth/customer-register", json={"name": "Smoke Customer", "mobile": "9000000001", "password": "smoke-test-password-1", "occupation": "Business"})
+        assert registration.status_code == 200
+        customer_id = registration.json()["customer"]["id"]
+        assert client.post("/api/services/api/auth/customer-mobile-login", json={"mobile": "9000000001"}).status_code == 410
+        login = client.post("/api/services/api/auth/customer-mobile-password-login", json={"mobile": "9000000001", "password": "smoke-test-password-1"})
         assert login.status_code == 200
         body = login.json(); token = body["access_token"]; refresh_token = body["refresh_token"]
         assert body["customer"]["id"] == customer_id
@@ -68,13 +69,13 @@ def test_migration_head_contains_repayment_and_session_contracts():
 
 def test_tasks_13_to_15_registration_and_profile_updates():
     with TestClient(app) as client:
-        registration = client.post("/api/services/api/auth/customer-register", json={"name":"Task Customer","mobile":"9000000013","occupation":"Business","business_name":"Task Business","business_type":"Retail"})
+        registration = client.post("/api/services/api/auth/customer-register", json={"name":"Task Customer","mobile":"9000000013","password":"smoke-test-password-13","occupation":"Business","business_name":"Task Business","business_type":"Retail"})
         assert registration.status_code == 200
         body = registration.json(); customer = body["customer"]; customer_id = customer["id"]
         assert body["registered"] is True and body["auth_method"] == "mobile_direct"
         assert customer["customer_code"].startswith("CUST")
         assert client.post("/api/services/api/auth/customer-register", json={"name":"Duplicate","mobile":"9000000013"}).status_code == 409
-        login = client.post("/api/services/api/auth/customer-mobile-login", json={"mobile":"9000000013"})
+        login = client.post("/api/services/api/auth/customer-mobile-password-login", json={"mobile":"9000000013","password":"smoke-test-password-13"})
         assert login.status_code == 200 and login.json()["customer"]["id"] == customer_id
         headers={"Authorization":f"Bearer {login.json()['access_token']}"}
         personal = client.patch(f"/api/services/customer-profile/{customer_id}/personal", headers=headers, json={"name":"Updated Customer","email":"updated@example.test","current_city":"Ahmedabad"})
@@ -89,7 +90,7 @@ def test_tasks_13_to_15_registration_and_profile_updates():
 
 def test_tasks_16_to_20_address_proof_completion_and_admin_sync():
     with TestClient(app) as client:
-        registration = client.post("/api/services/api/auth/customer-register", json={"name":"Address Customer","mobile":"9000000016","occupation":"Business","business_name":"Address Shop","business_type":"Retail"})
+        registration = client.post("/api/services/api/auth/customer-register", json={"name":"Address Customer","mobile":"9000000016","password":"smoke-test-password-16","occupation":"Business","business_name":"Address Shop","business_type":"Retail"})
         assert registration.status_code == 200
         customer_id = registration.json()["customer"]["id"]
         headers={"Authorization":f"Bearer {registration.json()['access_token']}"}
