@@ -153,3 +153,31 @@ html body :is(.dc-kpi-name,.dc-kpi-label,.an-card-label,.fr-kpi-label,.kpi-title
 html body :is(.dc-kpi-value,.an-card-value,.kpi-value,.dc-exec-kpi strong){font-size:22px!important;font-weight:750!important}
 html body :is(.greenText,.eff,.status.success,.closed,.success-text,.text-success){color:var(--dcms-sapphire)!important}
 html body :is(.status.success,.success,.badge.green,.pill.success){background:#EEF2FF!important;color:#4056D8!important;border-color:#D9E0FF!important}
+
+
+/* Responsive fixes for operational pages that previously forced desktop width. */
+html,body{max-width:100%;overflow-x:hidden}
+.settlement-page,.collection-page,.accounting-page{min-width:0!important;width:100%!important;max-width:100%!important}
+.settlement-grid,.settlement-bottom{min-width:0!important}
+.settlement-table{min-width:620px}
+.settlement-panel .table-scroll,.settlement-panel>div[style*="overflow"]{max-width:100%;overflow-x:auto}
+@media(max-width:1000px){
+ .settlement-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+ .settlement-grid,.settlement-bottom{grid-template-columns:1fr!important}
+ .settlement-kpi{min-height:94px!important;padding:12px!important}
+ .settlement-head h2{font-size:22px!important}
+ .settlement-page{padding:14px!important}
+}
+@media(max-width:650px){
+ .settlement-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .settlement-kpi{min-height:82px!important}
+ .kpi-title,.kpi-sub{font-size:11px!important}
+ .kpi-value{font-size:21px!important}
+ .settlement-head{align-items:flex-start!important;gap:10px!important}
+ .settlement-head h2{font-size:18px!important}
+ .settlement-head h2:before{width:25px!important;height:25px!important;font-size:15px!important}
+ .settlement-btn{padding:8px 10px!important;white-space:nowrap}
+ .donut-wrap{flex-wrap:wrap!important;justify-content:center!important}
+ .settlement-panel{min-width:0!important}
+ .settlement-page{padding:10px!important}
+}
