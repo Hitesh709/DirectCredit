@@ -12,7 +12,8 @@ os.environ["ADMIN_API_TOKEN"] = "smoke-admin-token"
 
 from fastapi.testclient import TestClient
 from sqlalchemy import inspect
-from backend.database import engine
+from backend.database import engine, SessionLocal
+from backend.db_models import LoanRecord
 from backend.main import app
 
 
@@ -132,6 +133,17 @@ def test_admin_settlement_quote_approve_complete_flow():
         loan = client.post("/api/loans", headers=customer_headers, json={"customer_id":customer_id,"requested_amount":10000,"tenure_months":6})
         assert loan.status_code == 200
         loan_id = loan.json()["id"]
+        # Settlement is only available after disbursement created an outstanding balance.
+        db = SessionLocal()
+        try:
+            active_loan = db.get(LoanRecord, loan_id)
+            active_loan.disbursed_amount = 10000
+            active_loan.outstanding_amount = 10000
+            active_loan.status = "active"
+            active_loan.current_stage = "REPAYMENT"
+            db.commit()
+        finally:
+            db.close()
         assert client.get(f"/api/services/settlement/loan/{loan_id}/quote").status_code == 401
         quote_preview = client.get(f"/api/services/settlement/loan/{loan_id}/quote", headers=admin_headers)
         assert quote_preview.status_code == 200
