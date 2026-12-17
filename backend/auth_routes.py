@@ -7,6 +7,7 @@ from .db_models import CustomerRecord
 from .auth import hash_password, verify_password, issue_token, decode_token, get_current_customer
 from .schemas import RegisterRequest, CustomerRegistrationRequest, LoginRequest, RefreshRequest, PasswordRequest, EmailTokenRequest
 from .phase2c_provider_gateway import request_provider
+from .audit_service import record_event
 
 router = APIRouter(prefix="/api/auth", tags=["authentication"])
 
@@ -32,6 +33,8 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)):
     if payload.email and db.query(CustomerRecord).filter(CustomerRecord.email == payload.email).first(): raise HTTPException(409, "Email already exists")
     c = CustomerRecord(login_id=login_id, password_hash=hash_password(payload.password), name=payload.name.strip(), email=payload.email, mobile=payload.mobile, customer_type=payload.customer_type, occupation=payload.occupation, kyc_status="pending", email_verified="pending", selfie_status="pending", session_version=1)
     db.add(c); db.commit(); db.refresh(c); c.customer_code=f"CUST{c.id:08d}"; db.commit(); db.refresh(c)
+    record_event(db, actor_type="system", action="CUSTOMER_CREATED", entity_type="customer", entity_id=c.id, customer_id=c.id, source="customer_registration", details={"auth_method":"login_id_password"})
+    db.commit()
     verification_token=issue_token(c.id,"customer","email_verify",24,c.session_version)
     result=_tokens(c); result["email_verification_token"]=verification_token; return result
 
@@ -49,6 +52,8 @@ def customer_register(payload: CustomerRegistrationRequest, db: Session = Depend
     db.add(c); db.commit(); db.refresh(c)
     c.customer_code=f"CUST{c.id:08d}"; c.login_id=f"MOB{mobile}"
     db.commit(); db.refresh(c)
+    record_event(db, actor_type="system", action="CUSTOMER_CREATED", entity_type="customer", entity_id=c.id, customer_id=c.id, source="customer_registration", details={"auth_method":"mobile_password"})
+    db.commit()
     return {"registered": True, "auth_method": "mobile_direct", **_tokens(c)}
 
 

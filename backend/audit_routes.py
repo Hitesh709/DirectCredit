@@ -3,12 +3,14 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from .database import get_db
 from .db_models import AuditEventRecord
+from .admin_auth import get_current_admin
 
 router = APIRouter(prefix="/api/audit", tags=["audit"])
 
 @router.get("/events")
 def list_audit_events(
     db: Session = Depends(get_db),
+    _admin: dict = Depends(get_current_admin),
     customer_id: int | None = Query(default=None, gt=0),
     loan_id: int | None = Query(default=None, gt=0),
     action: str | None = Query(default=None, min_length=1, max_length=100),

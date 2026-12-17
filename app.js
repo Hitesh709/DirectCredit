@@ -51,12 +51,17 @@
     frame.style.setProperty('max-height','none','important');
     frame.style.setProperty('overflow','hidden','important');
 
+    // Measure the active document content, not the iframe viewport.
+    // Including html/body offsetHeight can feed the current iframe height back
+    // into the next measurement and create an ever-growing blank scroll area.
+    const contentRoot=doc.querySelector('.funnel-workspace')||body;
     const measure=()=>{
-      const h=Math.ceil(Math.max(
-        body.scrollHeight,body.offsetHeight,
-        html.scrollHeight,html.offsetHeight
-      ));
-      frame.style.setProperty('height',Math.max(1,h+4)+'px','important');
+      const contentRect=contentRoot.getBoundingClientRect();
+      const nextHeight=Math.max(1,Math.ceil(Math.max(contentRoot.scrollHeight,contentRect.height)));
+      const currentHeight=Math.round(frame.getBoundingClientRect().height);
+      if(Math.abs(nextHeight-currentHeight)>1){
+        frame.style.setProperty('height',nextHeight+'px','important');
+      }
     };
     const scheduleMeasure=()=>{requestAnimationFrame(measure);setTimeout(measure,40);setTimeout(measure,180);};
     scheduleMeasure();
@@ -73,7 +78,7 @@
       try{
         if(frame.__dcMutationObserver)frame.__dcMutationObserver.disconnect();
         frame.__dcMutationObserver=new MutationObserver(scheduleMeasure);
-        frame.__dcMutationObserver.observe(body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden']});
+        frame.__dcMutationObserver.observe(contentRoot,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden']});
       }catch(e){}
     }
     try{
