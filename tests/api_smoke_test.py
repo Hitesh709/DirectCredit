@@ -8,6 +8,7 @@ os.environ["DIRECTCREDIT_SECRET"] = "task10-smoke-secret"
 os.environ["CORS_ORIGINS"] = "http://testserver"
 os.environ["SEED_DEMO_DATA"] = "false"
 os.environ["ALLOW_DEMO_CREDENTIAL_CLAIM"] = "false"
+os.environ["ADMIN_API_TOKEN"] = "smoke-admin-token"
 
 from fastapi.testclient import TestClient
 from sqlalchemy import inspect
@@ -49,7 +50,7 @@ def test_foundation_smoke_flow():
         assert repayment_ledger.status_code == 200 and len(repayment_ledger.json()) == 6
         document = client.post("/api/documents", headers=headers, json={"customer_id": customer_id,"loan_id": loan_id,"document_type": "PAN","document_role": "identity","file_name": "pan.pdf","mime_type": "application/pdf","file_size": 1024})
         assert document.status_code == 200
-        audits = client.get("/api/audit/events", params={"customer_id": customer_id, "limit": 50})
+        audits = client.get("/api/audit/events", headers={"Authorization": "Bearer smoke-admin-token"}, params={"customer_id": customer_id, "limit": 50})
         assert audits.status_code == 200
         actions = {item["action"] for item in audits.json()}
         assert {"CUSTOMER_CREATED", "LOAN_APPLICATION_CREATED", "DOCUMENT_RECEIVED"}.issubset(actions)
