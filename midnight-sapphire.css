@@ -181,3 +181,61 @@ html,body{max-width:100%;overflow-x:hidden}
  .settlement-panel{min-width:0!important}
  .settlement-page{padding:10px!important}
 }
+
+
+/* Funnel & Matrix dark reference finish: prevent light-theme globals from washing out the dashboard */
+html body:has(.funnel-workspace),html body .funnel-workspace{
+ background:#071426!important;color:#edf4ff!important;color-scheme:dark!important;
+}
+html body .funnel-workspace .page-head h1,
+html body .funnel-workspace h1,html body .funnel-workspace h2,
+html body .funnel-workspace h3{color:#f2f6fc!important}
+html body .funnel-workspace .page-head p,
+html body .funnel-workspace p,html body .funnel-workspace small{color:#91a3bd!important}
+html body .funnel-workspace .fm-tabs{
+ background:#0b192b!important;border:1px solid #20334d!important;border-radius:11px!important;padding:5px!important;
+}
+html body .funnel-workspace .fm-tabs .fm-tab,
+html body .funnel-workspace button.fm-tab{
+ background:#0b192b!important;color:#91a5c1!important;border:1px solid #1e3048!important;
+ box-shadow:none!important;border-radius:8px!important;
+}
+html body .funnel-workspace .fm-tabs .fm-tab.active,
+html body .funnel-workspace button.fm-tab.active{
+ background:#12345c!important;color:#5d9cff!important;border-color:#2b5b92!important;
+}
+html body .funnel-workspace .fm-context{
+ background:#0c1b2e!important;color:#eaf2ff!important;border:1px solid #20334d!important;
+ box-shadow:none!important;border-radius:11px!important;
+}
+html body .funnel-workspace .fm-context strong{color:#f0f5fc!important}
+html body .funnel-workspace .fm-context small,
+html body .funnel-workspace .fm-context span{color:#91a3bd!important}
+html body .funnel-workspace .fm-context b{color:#26b58c!important}
+html body .funnel-workspace .head-actions button,
+html body .funnel-workspace .slab-refresh,
+html body .funnel-workspace button:not(.fm-tab){
+ background:#0d1a2b!important;color:#e7edf7!important;border:1px solid #22334a!important;
+ box-shadow:none!important;border-radius:9px!important;
+}
+html body .funnel-workspace .slab-kpi.dark{background:linear-gradient(115deg,#101f33,#0b1727)!important;border-color:#20324a!important}
+html body .funnel-workspace .slab-kpi.blue{background:linear-gradient(115deg,#123d70,#10345f)!important;border-color:#1e4d7c!important}
+html body .funnel-workspace .slab-kpi.red{background:linear-gradient(115deg,#492532,#38202f)!important;border-color:#603343!important}
+html body .funnel-workspace .slab-kpi.green{background:linear-gradient(115deg,#064c49,#073e40)!important;border-color:#145c59!important}
+html body .funnel-workspace .slab-kpi b{color:#f2f5fb!important}
+html body .funnel-workspace .slab-kpi strong{color:#fff!important}
+html body .funnel-workspace .slab-kpi small{color:#e0e8f3!important}
+html body .funnel-workspace .slab-table-wrap,
+html body .funnel-workspace .dc-customer-records>div{background:#0e1c2e!important;border-color:#243750!important}
+html body .funnel-workspace .slab-table th,
+html body .funnel-workspace .dc-customer-records th{background:#14243a!important;color:#b8c7dc!important;border-color:#263a54!important}
+html body .funnel-workspace .slab-table td,
+html body .funnel-workspace .dc-customer-records td{background:#0e1c2e!important;color:#dce7f7!important;border-color:#21344d!important}
+html body .funnel-workspace .slab-table td:first-child{color:#f0f5fc!important}
+html body .funnel-workspace .dc-customer-records h3{color:#a9c8ff!important}
+@media(max-width:650px){
+ html body .funnel-workspace .slab-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .funnel-workspace .slab-kpi{height:82px!important;min-height:82px!important}
+ html body .funnel-workspace .slab-table{min-width:600px!important}
+ html body .funnel-workspace .dc-customer-records table{min-width:760px!important}
+}
