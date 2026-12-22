@@ -123,3 +123,44 @@ button.primary,.btn.primary,.primary,.btn-primary,.primary-btn,.submit-btn,.new-
 table{background:#0b192b!important;color:#dce7f7!important;border-collapse:separate!important;border-spacing:0!important}thead th,th{background:#14243a!important;color:#b8c7dc!important;border-color:#263a54!important;font-size:10px!important;font-weight:800!important}td{background:#0d1c30!important;color:#dce7f7!important;border-color:#21344d!important}tbody tr:hover td{background:#12243a!important}
 hr,.divider{border-color:#243750!important}.badge,.status,.chip,.tag{border-color:#2a405d!important}.sidebar,.customer-sidebar,#adminSidebar{background:linear-gradient(180deg,#08172b,#050d1a)!important;color:#dbe7f7!important;border-color:#20334d!important}.nav,.sidebar button,.customer-nav button{color:#a9bdd8!important;background:transparent!important;border:0!important}.nav.active,.sidebar .nav.active,.customer-nav button.active{background:linear-gradient(100deg,rgba(83,109,254,.24),rgba(36,124,255,.07))!important;color:#f5f9ff!important;box-shadow:inset 3px 0 #536dfe!important}.nav-label,.sidebar .nav-label{color:#7186a2!important}.page-head,.head,.header,.toolbar{color:#edf4ff!important}.empty,.empty-state,.loading,.notice{background:#0d1c30!important;color:#91a3bd!important;border-color:#243750!important}
 @media(max-width:760px){.page-head,.head{gap:10px!important;flex-wrap:wrap!important}main,.content{padding:14px!important}table{min-width:620px}}
+
+
+/* Dashboard correction: dashboard.js injects its own light palette; explicitly override those generated classes */
+html body .main{background:#071426!important;color:#edf4ff!important}
+html body .main .page{background:transparent!important;color:#edf4ff!important}
+html body #dashboard .dc-exec{background:transparent!important;color:#edf4ff!important}
+html body #dashboard .dc-exec-head{border-bottom-color:#243750!important}
+html body #dashboard .dc-exec-title small{color:#91a3bd!important}
+html body #dashboard .dc-exec-title h1{color:#f2f6fc!important}
+html body #dashboard .dc-exec-title p{color:#91a3bd!important}
+html body #dashboard .dc-exec-search{background:#09172a!important;border-color:#2a405d!important;color:#e8f1ff!important}
+html body #dashboard .dc-exec-search input{background:transparent!important;color:#e8f1ff!important}
+html body #dashboard .dc-exec-search kbd{color:#7186a2!important}
+html body #dashboard .dc-exec-new{background:linear-gradient(120deg,#536dfe,#2866d9)!important;color:#fff!important}
+html body #dashboard .dc-exec-user b{color:#edf4ff!important}
+html body #dashboard .dc-exec-user small{color:#91a3bd!important}
+html body #dashboard .dc-exec-avatar{background:#132d50!important;color:#a9c8ff!important}
+html body #dashboard .dc-exec-toolbar strong{color:#a9c8ff!important}
+html body #dashboard .dc-source{background:#073d39!important;color:#8debd0!important;border-color:#17665b!important}
+html body #dashboard .dc-source.demo{background:#3d2c17!important;color:#ffd18a!important;border-color:#70512b!important}
+html body #dashboard .dc-sync{background:#0d1c30!important;color:#91a3bd!important;border-color:#243750!important}
+html body #dashboard .dc-exec-kpi,html body #dashboard .dc-exec-chart,html body #dashboard .dc-exec-table-wrap,html body #dashboard .dc-exec-card,html body #dashboard .dc-exec-panel{
+ background:linear-gradient(145deg,#0d1c30,#09172a)!important;color:#edf4ff!important;border:1px solid #243750!important;box-shadow:none!important
+}
+html body #dashboard .dc-exec-kpi b,html body #dashboard .dc-exec-card b,html body #dashboard .dc-exec-panel b{color:#edf4ff!important}
+html body #dashboard .dc-exec-kpi small,html body #dashboard .dc-exec-card small,html body #dashboard .dc-exec-panel small{color:#91a3bd!important}
+html body #dashboard .dc-exec-kpi strong,html body #dashboard .dc-exec-card strong,html body #dashboard .dc-exec-panel strong{color:#f5f9ff!important}
+html body #dashboard .dc-module-card{background:#0d1c30!important;border:1px solid #243750!important;color:#edf4ff!important}
+html body #dashboard .dc-module-copy b{color:#edf4ff!important}
+html body #dashboard .dc-module-copy small{color:#91a3bd!important}
+html body #dashboard .dc-module-open{background:#0d1c30!important;color:#a9c8ff!important;border-color:#2a405d!important}
+html body #dashboard .dc-module-links button{color:#a9bdd8!important}
+html body #dashboard .dc-module-links button span{color:#5d9cff!important}
+html body #dashboard .dc-module-links button:hover{background:#142741!important;color:#f5f9ff!important}
+html body #dashboard #dcProfileMenu{background:#0d1c30!important;color:#edf4ff!important;border:1px solid #243750!important}
+html body #dashboard #dcProfileMenu button{background:#0d1c30!important;color:#edf4ff!important;border-color:#243750!important}
+html body #dashboard .dc-exec canvas{filter:none!important}
+html body #dashboard .dc-exec table{background:#0b192b!important;color:#dce7f7!important}
+html body #dashboard .dc-exec th{background:#14243a!important;color:#b8c7dc!important}
+html body #dashboard .dc-exec td{background:#0d1c30!important;color:#dce7f7!important}
+@media(max-width:760px){html body #dashboard .dc-exec-head{flex-direction:column!important;align-items:stretch!important}html body #dashboard .dc-exec-search{width:auto!important}}
