@@ -239,3 +239,30 @@ html body .funnel-workspace .dc-customer-records h3{color:#a9c8ff!important}
  html body .funnel-workspace .slab-table{min-width:600px!important}
  html body .funnel-workspace .dc-customer-records table{min-width:760px!important}
 }
+
+
+/* Final shell-level correction: override legacy premium/light page containers and nav buttons */
+html body,html body .main,html body main.main{background:#071426!important;color:#edf4ff!important}
+html body main.main .page,html body main.main .page.activePage,html body #dashboard.page,html body #dashboard.page.activePage{background:#071426!important;color:#edf4ff!important}
+html body #dashboard .dc-exec,html body #dashboard .dc-exec-head,html body #dashboard .dc-exec-toolbar{background:transparent!important;color:#edf4ff!important}
+html body #dashboard .dc-exec-title h1,html body #dashboard .dc-exec-toolbar strong{color:#edf4ff!important}
+html body #dashboard .dc-exec-title p,html body #dashboard .dc-exec-title small{color:#91a3bd!important}
+html body #adminSidebar .nav-group button.nav,html body #adminSidebar button.nav{background:#0d1c30!important;color:#a9bdd8!important;border:1px solid #20334d!important;border-radius:9px!important;box-shadow:none!important}
+html body #adminSidebar button.nav:hover{background:#142741!important;color:#f5f9ff!important}
+html body #adminSidebar button.nav.active{background:linear-gradient(100deg,rgba(83,109,254,.25),rgba(36,124,255,.08))!important;color:#f5f9ff!important;border-color:#2b4d7a!important;box-shadow:inset 3px 0 #536dfe!important}
+html body #adminSidebar .nav-label{color:#7186a2!important}
+html body #adminSidebar .brand{background:#536dfe!important;color:white!important}
+html body #dashboard .dc-exec-kpi.blue{background:linear-gradient(135deg,#123d70,#10345f)!important}
+html body #dashboard .dc-exec-kpi.purple{background:linear-gradient(135deg,#263d76,#1d315e)!important}
+html body #dashboard .dc-exec-kpi.green,html body #dashboard .dc-exec-kpi.teal{background:linear-gradient(135deg,#064c49,#073e40)!important}
+html body #dashboard .dc-exec-kpi.orange{background:linear-gradient(135deg,#493323,#38291e)!important}
+html body #dashboard .dc-exec-kpi.red{background:linear-gradient(135deg,#492532,#38202f)!important}
+html body #dashboard .dc-donut:before{background:#0d1c30!important}
+html body #dashboard .dc-legend div{border-bottom-color:#243750!important;color:#dce7f7!important}
+html body #dashboard .dc-collection-metrics div{background:#0b192b!important;border-color:#243750!important}
+html body #dashboard .dc-collection-metrics strong{color:#edf4ff!important}
+html body #dashboard .dc-collection-metrics span,html body #dashboard .dc-collection-metrics small{color:#91a3bd!important}
+html body #dashboard .dc-alert-row{border-bottom-color:#243750!important}
+html body #dashboard .dc-calendar-head span{color:#91a3bd!important}
+html body #dashboard .dc-day{background:#0b192b!important;border-color:#243750!important}
+html body #dashboard .dc-day b,html body #dashboard .dc-day small{color:#91a3bd!important}
