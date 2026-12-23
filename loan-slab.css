@@ -1,2 +1,46 @@
 #slab{font-family:Inter,Arial,sans-serif;background:#fff;color:#17223a;padding:12px 14px 10px;min-height:0;height:auto;max-height:100%;overflow:hidden}.slab-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;min-height:38px}.slab-head h2{margin:0;font-size:19px;line-height:1.05;color:#10265a;letter-spacing:-.3px}.slab-head p{margin:4px 0 0;font-size:11px;font-weight:700;line-height:1.15}.slab-refresh{border:1px solid #dfe4eb;background:#fff;border-radius:7px;padding:7px 12px;font-weight:800;color:#253348;font-size:11px}.slab-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:10px}.slab-kpi{height:72px;border-radius:8px;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 13px;box-shadow:0 2px 5px rgba(30,45,75,.12)}.slab-kpi.dark{background:linear-gradient(135deg,#14233d,#07152c)}.slab-kpi.blue{background:linear-gradient(135deg,#1768ed,#0b53dc)}.slab-kpi.red{background:linear-gradient(135deg,#ed1d2b,#df0818)}.slab-kpi.green{background:linear-gradient(135deg,#0ca35a,#078d4d)}.slab-kpi b,.slab-kpi strong,.slab-kpi small{display:block}.slab-kpi b{font-size:10px}.slab-kpi strong{font-size:25px;margin-top:5px;line-height:1}.slab-kpi small{font-size:10px;margin-top:5px;font-weight:700}.slab-table-wrap{border:1px solid #e1e5ea;border-radius:8px;overflow:hidden;background:#fff}.slab-table{width:100%;min-width:0;border-collapse:collapse;font-size:11px}.slab-table th{background:#fafbfc;color:#344158;font-size:9px;padding:7px 8px;border:1px solid #e3e7ec;text-align:center;white-space:nowrap}.slab-table td{padding:7px 8px;border:1px solid #edf0f3;text-align:center;white-space:nowrap;font-size:11px;line-height:1.05}.slab-table td:first-child{text-align:left;font-weight:800;color:#28354a}.slab-table .activev{color:#1b59c8;font-weight:700}.slab-table .overduev{color:#d5222d;font-weight:700}.slab-table .repaidv{color:#16814e;font-weight:700}.slab-table .grand{font-weight:800;color:#263143}.slab-table tr.total td{font-weight:900;background:#fbfcfd}.dc-customer-records{margin-top:10px}.dc-customer-records h3{margin:0 0 5px;font-size:14px;line-height:1.1;color:#10265a}.dc-customer-records>div{overflow:hidden!important;border:1px solid #e1e5ea;border-radius:8px;background:#fff}.dc-customer-records table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}.dc-customer-records th,.dc-customer-records td{padding:5px 7px;border-bottom:1px solid #edf0f3;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.05}.dc-customer-records th{background:#f7f9fc;color:#56657b;font-size:8px;text-transform:uppercase}.dc-customer-records td{color:#173052}.dc-customer-records tbody tr:last-child td{border-bottom:0}@media(max-width:900px){.slab-kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){#slab{padding:10px}.slab-kpis{grid-template-columns:1fr}.slab-kpis{grid-template-columns:1fr}.slab-head h2{font-size:17px}.slab-head p{font-size:10px}}
 #slab{max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important}
+
+/* Dark Midnight Sapphire: Loan Slab KPI + matrix + customer records reference styling */
+#slab{
+  background:#0b1727!important;color:#edf3fc!important;
+  padding:12px 14px 14px!important;overflow:visible!important;
+  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+}
+#slab .slab-head h2{color:#f1f5fc!important;font-weight:850!important;font-size:18px!important}
+#slab .slab-head p{color:#8292aa!important;font-weight:500!important}
+#slab .slab-refresh{background:#0d1a2b!important;color:#e7edf7!important;border:1px solid #22334a!important;border-radius:9px!important}
+#slab .slab-refresh:hover{background:#14243a!important;border-color:#385477!important}
+#slab .slab-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+#slab .slab-kpi{height:88px!important;min-height:88px!important;padding:13px 14px!important;border-radius:11px!important;box-shadow:none!important;border:1px solid #20324a!important}
+#slab .slab-kpi.dark{background:linear-gradient(115deg,#101f33,#0b1727)!important;border-color:#20324a!important}
+#slab .slab-kpi.blue{background:linear-gradient(115deg,#123d70,#10345f)!important;border-color:#1e4d7c!important}
+#slab .slab-kpi.red{background:linear-gradient(115deg,#492532,#38202f)!important;border-color:#603343!important}
+#slab .slab-kpi.green{background:linear-gradient(115deg,#064c49,#073e40)!important;border-color:#145c59!important}
+#slab .slab-kpi b{font-size:10px!important;font-weight:750!important;color:#f2f5fb!important}
+#slab .slab-kpi strong{font-size:24px!important;font-weight:850!important;color:#fff!important;margin-top:7px!important}
+#slab .slab-kpi small{font-size:9px!important;font-weight:650!important;color:#e0e8f3!important;margin-top:5px!important}
+#slab .slab-table-wrap,#slab .dc-customer-records>div{background:#0e1c2e!important;border:1px solid #243750!important;border-radius:8px!important;overflow:auto!important}
+#slab .slab-table,#slab .dc-customer-records table{background:#0e1c2e!important;color:#e8eef8!important}
+#slab .slab-table th,#slab .dc-customer-records th{background:#14243a!important;color:#b8c7dc!important;border-color:#263a54!important;font-weight:800!important}
+#slab .slab-table td,#slab .dc-customer-records td{background:#0e1c2e!important;color:#dce7f7!important;border-color:#21344d!important}
+#slab .slab-table td:first-child{color:#f0f5fc!important}
+#slab .slab-table td.activev{color:#4388ff!important}
+#slab .slab-table td.overduev{color:#ff5668!important}
+#slab .slab-table td.repaidv{color:#26b58c!important}
+#slab .slab-table tr.total td{background:#122239!important}
+#slab .dc-customer-records h3{color:#a9c8ff!important;font-size:14px!important;font-weight:800!important;margin-bottom:8px!important}
+#slab .dc-customer-records th,#slab .dc-customer-records td{padding:9px 10px!important;line-height:1.25!important;font-size:10px!important}
+#slab .dc-customer-records th{font-size:9px!important}
+#slab .dc-customer-records td{color:#c9dcf7!important}
+@media(max-width:900px){#slab .slab-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){
+ #slab{padding:10px!important}
+ #slab .slab-head{align-items:flex-start!important;gap:10px!important}
+ #slab .slab-head h2{font-size:16px!important}
+ #slab .slab-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #slab .slab-kpi{height:82px!important;min-height:82px!important;padding:10px!important}
+ #slab .slab-kpi strong{font-size:21px!important}
+ #slab .slab-table{min-width:600px!important}
+ #slab .dc-customer-records table{min-width:760px!important}
+}

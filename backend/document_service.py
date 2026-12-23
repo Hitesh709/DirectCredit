@@ -6,6 +6,7 @@ from .database import engine, get_db
 from .db_models import CustomerRecord, LoanRecord, DocumentRecord
 from .schemas import DocumentCreate
 from .auth import get_current_customer
+from .admin_auth import get_current_admin
 
 # This router is mounted by api_services, so its final paths are /api/services/documents/...
 router = APIRouter(prefix="/documents", tags=["documents"])
@@ -118,13 +119,13 @@ def loan_document_master(loan_id: int, db: Session = Depends(get_db), claims: di
 
 
 @router.get("/admin/master")
-def admin_document_master(db: Session = Depends(get_db)):
+def admin_document_master(db: Session = Depends(get_db), _admin: dict = Depends(get_current_admin)):
     docs = db.query(DocumentRecord).order_by(DocumentRecord.id.desc()).all()
     return [_document_payload(d) for d in docs]
 
 
 @router.patch("/admin/{document_id}/verification")
-def update_verification(document_id: int, payload: dict, db: Session = Depends(get_db)):
+def update_verification(document_id: int, payload: dict, db: Session = Depends(get_db), _admin: dict = Depends(get_current_admin)):
     doc = db.get(DocumentRecord, document_id)
     if not doc:
         raise HTTPException(404, "Document not found")
