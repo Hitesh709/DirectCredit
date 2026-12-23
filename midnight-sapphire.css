@@ -269,7 +269,7 @@ html body #dashboard .dc-day b,html body #dashboard .dc-day small{color:#91a3bd!
 
 
 /* DirectCredit global design-system enforcement — single final cascade layer */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root{--dc-font:"Inter", "Segoe UI", Arial, sans-serif;--dc-bg:#071426;--dc-sidebar:#08172b;--dc-panel:#0d1c30;--dc-panel-raised:#13243a;--dc-border:#243750;--dc-text:#edf4ff;--dc-muted:#91a3bd;--dc-primary:#536dfe;--dc-primary-hover:#6b82ff;--dc-success:#16b98c;--dc-warning:#f2b84b;--dc-danger:#ed4966;--dc-radius:10px}
 html,body,body *{font-family:var(--dc-font)!important;box-sizing:border-box}
 html{font-size:14px!important;text-size-adjust:100%;-webkit-text-size-adjust:100%}
