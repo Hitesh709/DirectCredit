@@ -1,0 +1,172 @@
+html:root {
+  color-scheme: light !important;
+  background: #f2f5fa !important;
+}
+
+html:root body {
+  min-height: 100% !important;
+  background: #f2f5fa !important;
+  color: #17233c !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html:root #accounting,
+html:root .accounting-page {
+  background: transparent !important;
+  color: #17233c !important;
+}
+
+html:root .accounting-page {
+  padding: 18px 20px 30px !important;
+}
+
+html:root .accounting-head h2 {
+  color: #172b4d !important;
+  font-size: 24px !important;
+  letter-spacing: -0.035em;
+}
+
+html:root .accounting-head p {
+  color: #63718a !important;
+  font-size: 13px !important;
+}
+
+html:root .accounting-btn {
+  background: #fff !important;
+  border: 1px solid #d6deea !important;
+  color: #254369 !important;
+}
+
+html:root .accounting-kpi {
+  min-width: 0;
+  min-height: 98px;
+  padding: 15px 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 5px 14px rgba(24, 49, 83, 0.12) !important;
+}
+
+html:root .accounting-kpi.navy {
+  background: linear-gradient(140deg, #1d548e, #123660) !important;
+}
+
+html:root .accounting-kpi.green {
+  background: linear-gradient(140deg, #106d68, #0b454b) !important;
+}
+
+html:root .accounting-kpi.blue {
+  background: linear-gradient(140deg, #225b9b, #153d70) !important;
+}
+
+html:root .accounting-kpi.orange {
+  background: linear-gradient(140deg, #68523d, #453527) !important;
+}
+
+html:root .accounting-kpi.purple {
+  background: linear-gradient(140deg, #454176, #302f58) !important;
+}
+
+html:root .accounting-kpi .kpi-title,
+html:root .accounting-kpi .kpi-value,
+html:root .accounting-kpi .kpi-sub {
+  margin-left: 0 !important;
+  color: #fff !important;
+  text-align: center;
+}
+
+html:root .accounting-kpi .kpi-title {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.045em;
+}
+
+html:root .accounting-kpi .kpi-value {
+  margin-top: 8px !important;
+  font-size: clamp(20px, 2vw, 29px) !important;
+  font-weight: 850 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+html:root .accounting-kpi .kpi-sub {
+  margin-top: 5px !important;
+  color: #d3e2f5 !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+}
+
+html:root .accounting-panel,
+html:root .accounting-bottom > *,
+html:root .accounting-grid > * {
+  background: #fff !important;
+  border: 1px solid #e1e7f0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(24, 49, 83, 0.055) !important;
+  color: #253650 !important;
+}
+
+html:root .accounting-panel h3 {
+  color: #1c3457 !important;
+}
+
+html:root .accounting-chart {
+  background: #fbfcfe !important;
+  border-color: #d9e1ec !important;
+}
+
+html:root .chart-bar {
+  background: linear-gradient(180deg, #3f83dd, #2158a5) !important;
+}
+
+html:root .chart-bar span,
+html:root .chart-label,
+html:root .chart-legend {
+  color: #53647d !important;
+}
+
+html:root .accounting-table {
+  background: #fff !important;
+  color: #263a57 !important;
+}
+
+html:root .accounting-table th {
+  background: #f1f5fa !important;
+  border-color: #e0e7f0 !important;
+  color: #51627a !important;
+}
+
+html:root .accounting-table td {
+  background: #fff !important;
+  border-color: #edf1f6 !important;
+  color: #354762 !important;
+}
+
+html:root .accounting-table td.green-text {
+  color: #12805d !important;
+}
+
+html:root .accounting-table tbody tr:hover td {
+  background: #f5f8fc !important;
+}
+
+html:root .repay-row,
+html:root .repay-row strong {
+  color: #344965 !important;
+}
+
+html:root .repay-eff {
+  color: #14805e !important;
+}
+
+html:root .dc-customer-records h3 {
+  color: #1c3457 !important;
+}
+
+@media (max-width: 700px) {
+  html:root .accounting-page {
+    padding: 14px 12px 24px !important;
+  }
+}
