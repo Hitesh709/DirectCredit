@@ -109,3 +109,190 @@ html:root .chart-label strong,html:root .kpi-value,html:root .repay-eff,html:roo
 html:root .security{background:linear-gradient(145deg,#102c2b,#0a1e27)!important;border-color:rgba(36,190,150,.28)!important;color:#bff6e6!important}
 html:root .live-empty,html:root .fm-empty{background:#0b1c32!important;color:#a9bedb!important;border-color:rgba(119,169,225,.24)!important}
 html:root .accounting-page input,html:root .collection-page input,html:root .settlement-page input,html:root .fm-content input,html:root .accounting-page select,html:root .collection-page select,html:root .settlement-page select,html:root .fm-content select{background:#06162d!important;color:#edf5ff!important;border-color:rgba(87,151,226,.32)!important}
+
+/* Accessible light surfaces and readable typography across all workspaces. */
+:root{
+ color-scheme:light;
+ --dcx-bg:#f3f6fb;--dcx-sidebar:#fff;--dcx-surface:#fff;--dcx-surface-2:#f7f9fc;
+ --dcx-border:#dfe6ef;--dcx-text:#1e2d43;--dcx-muted:#586b83;
+ --dcx-blue:#245fe3;--dcx-blue-2:#1749ad;--dcx-green:#10805e;--dcx-red:#c8324a;
+ --dcx-radius:12px;--dcx-shadow:0 3px 12px rgba(30,48,75,.06)
+}
+html:root,html:root body{
+ min-height:100%!important;background:#f3f6fb!important;color:#24354d!important;color-scheme:light!important;
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+ font-size:14px;-webkit-font-smoothing:antialiased
+}
+html:root h1,html:root h2,html:root h3,html:root h4,html:root h5,
+html:root strong,html:root b,html:root th{color:#1d304b!important}
+html:root p,html:root label,html:root small,html:root .muted,html:root .subtitle,
+html:root .description,html:root .page-head p{color:#5d7089!important}
+html:root #dashboard,html:root #reports,html:root .main,html:root .page,
+html:root .content,html:root .fm-content,html:root .application-workspace,
+html:root .settlement-page,html:root .collection-page,html:root #accounting,
+html:root #collection,html:root #settlement{background:transparent!important;color:#24354d!important}
+html:root .sidebar,html:root #adminSidebar,html:root .customer-sidebar{
+ background:#fff!important;border-right:1px solid #e1e7ef!important;box-shadow:2px 0 10px rgba(25,45,75,.035)
+}
+html:root .sidebar .brand,html:root .brand,html:root .context-avatar,html:root .avatar{
+ background:linear-gradient(140deg,#2868e8,#3c55cf)!important;color:#fff!important;border:0!important
+}
+html:root .sidebar .nav,html:root .nav,html:root .customer-nav button{
+ color:#41536d!important;background:transparent!important;box-shadow:none!important
+}
+html:root .sidebar .nav:hover,html:root .sidebar .nav.active,html:root .nav.active,
+html:root .customer-nav button.active{
+ background:#edf3ff!important;color:#2459cf!important;box-shadow:inset 3px 0 #3474ed!important
+}
+html:root .nav-label,html:root .sidebar .nav-label{color:#718198!important}
+html:root .panel,html:root .card,html:root .metric,html:root .metric-card,html:root .kpi,
+html:root .stat-card,html:root .accounting-panel,html:root .fm-panel,html:root .application-view,
+html:root .application-context,html:root .fm-context,html:root .fm-user-table,
+html:root .settlement-panel,html:root .collection-panel,html:root .live-card,
+html:root .customer-card,html:root .summary-card,html:root .profile-panel,
+html:root .dc-exec-card,html:root .dc-exec-panel,html:root .dc-exec-chart,
+html:root .dc-exec-table-wrap,html:root .pipelineItem,html:root .control-card,
+html:root .info-card,html:root .table-wrap,html:root .table-container{
+ background:#fff!important;border:1px solid #e0e7f0!important;border-radius:12px!important;
+ color:#293c55!important;box-shadow:0 3px 12px rgba(30,48,75,.055)!important
+}
+html:root .dc-kpi,html:root .dc-exec-kpi,html:root .settlement-kpi,
+html:root .accounting-kpi,html:root .fr-kpi,html:root .kpi-card,
+html:root .metric-card.blue,html:root .metric-card.green,html:root .metric-card.orange,
+html:root .metric-card.purple,html:root .metric-card.red,html:root .metric-card.teal,
+html:root .metric.blue,html:root .metric.green,html:root .metric.orange,
+html:root .metric.purple,html:root .metric.red,html:root .metric.teal,
+html:root .kpi.blue,html:root .kpi.green,html:root .kpi.orange,
+html:root .kpi.purple,html:root .kpi.red,html:root .kpi.teal,
+html:root .active-loans,html:root .total-loans,html:root .stat-card.primary{
+ background:linear-gradient(140deg,#245b9b,#173c6b)!important;border-color:rgba(39,87,146,.22)!important;
+ color:#fff!important;box-shadow:0 5px 14px rgba(24,56,98,.13)!important
+}
+html:root .accounting-kpi.green,html:root .settlement-kpi.green,
+html:root .dc-kpi.green,html:root .fr-kpi.green{background:linear-gradient(140deg,#116c64,#0d4b4c)!important}
+html:root .accounting-kpi.orange,html:root .settlement-kpi.orange,
+html:root .dc-kpi.orange,html:root .fr-kpi.orange{background:linear-gradient(140deg,#795330,#513b2c)!important}
+html:root .accounting-kpi.purple,html:root .settlement-kpi.purple,
+html:root .dc-kpi.purple,html:root .fr-kpi.purple{background:linear-gradient(140deg,#514882,#35335f)!important}
+html:root .dc-kpi.red,html:root .settlement-kpi.red,html:root .fr-kpi.red{background:linear-gradient(140deg,#a33c50,#702c40)!important}
+html:root .dc-kpi *,html:root .dc-exec-kpi *,html:root .settlement-kpi *,
+html:root .accounting-kpi *,html:root .fr-kpi *,html:root .kpi-card *,
+html:root .metric-card.blue *,html:root .metric-card.green *,html:root .metric-card.orange *,
+html:root .metric-card.purple *,html:root .metric-card.red *,html:root .metric-card.teal *,
+html:root .metric.blue *,html:root .metric.green *,html:root .metric.orange *,
+html:root .metric.purple *,html:root .metric.red *,html:root .metric.teal *,
+html:root .kpi.blue *,html:root .kpi.green *,html:root .kpi.orange *,
+html:root .kpi.purple *,html:root .kpi.red *,html:root .kpi.teal *,
+html:root .active-loans *,html:root .total-loans *,html:root .stat-card.primary *{color:#fff!important}
+html:root .application-summary-tabs,html:root .application-tabs,html:root .fm-tabs,
+html:root .profile-tabs,html:root .sub-tabs,html:root .dc-journey-steps{
+ background:#fff!important;border:1px solid #e0e7f0!important
+}
+html:root .application-tab,html:root .summary-tab,html:root .fm-tab,
+html:root .profile-tabs button,html:root .sub-tabs button,
+html:root .dc-journey-step,html:root .journeyStep{
+ background:#f7f9fc!important;color:#40536d!important;border-color:#e0e7f0!important
+}
+html:root .application-tab.active,html:root .summary-tab.active,html:root .fm-tab.active,
+html:root .profile-tabs button.active,html:root .sub-tabs button.active,
+html:root .dc-journey-step.active,html:root .journeyStep.current{
+ background:#edf3ff!important;color:#2459cf!important;border-color:#aebff0!important;box-shadow:inset 0 2px #3474ed!important
+}
+html:root button,html:root .btn,html:root .head-actions button,
+html:root .settlement-btn,html:root .dc-drill-btn,html:root .dc-export-bar button{
+ background:#fff!important;color:#304763!important;border:1px solid #d5deea!important;border-radius:8px!important
+}
+html:root button.primary,html:root .btn.primary,html:root .primary,
+html:root .new-application-btn,html:root .dc-exec-new,html:root .btn-primary,
+html:root .head-actions button.primary,html:root .head-actions #newApplicationBtn,
+html:root .head-actions #refreshBtn{
+ background:linear-gradient(120deg,#386ef0,#3154d5)!important;color:#fff!important;border-color:#3154d5!important
+}
+html:root input,html:root select,html:root textarea,html:root .form-control,
+html:root .dc-exec-search{
+ background:#fff!important;color:#253a56!important;border:1px solid #cfd9e7!important;border-radius:8px!important
+}
+html:root input::placeholder,html:root textarea::placeholder{color:#718198!important}
+html:root table{color:#293c55!important;background:#fff!important}
+html:root thead th,html:root th{background:#f1f5fa!important;color:#52647d!important;border-bottom:1px solid #dfe6ef!important}
+html:root td{color:#354a65!important;border-bottom:1px solid #e9eef4!important}
+html:root tbody tr:hover,html:root tbody tr:hover td{background:#f5f8fc!important}
+html:root .application-workspace,html:root .application-view,html:root .eligibility-360{color:#293c55!important}
+html:root .application-workspace h1,html:root .application-workspace h2,
+html:root .application-workspace h3,html:root .eligibility-360 h2,
+html:root .eligibility-360 h3,html:root .eligibility-360 strong,
+html:root .eligibility-360 b{color:#1f3552!important}
+html:root .application-workspace p,html:root .application-workspace small,
+html:root .eligibility-360 p,html:root .eligibility-360 small,
+html:root .eligibility-360 span{color:#5d7089!important}
+html:root .eligibility-360 .el-panel{background:#fff!important;border-color:#dfe6ef!important}
+html:root .eligibility-360 .el-summary>div,html:root .eligibility-360 .el-docs div,
+html:root .eligibility-360 .el-step strong{color:#465a74!important}
+html:root .eligibility-360 .el-summary b,html:root .eligibility-360 .el-two-col b,
+html:root .eligibility-360 .el-risk b,html:root .eligibility-360 .el-offer b{color:#263d5a!important}
+html:root .eligibility-360 .el-offer{background:#f6f8fc!important;border-color:#e0e7f0!important}
+html:root .eligibility-360 .el-step i{background:#edf2ff!important;color:#355bd2!important}
+html:root .application-workspace .summary-tab span{color:#5d7089!important}
+html:root .application-workspace .summary-tab strong{color:#213752!important}
+html:root .application-workspace .application-tab{color:#40536d!important}
+html:root .application-workspace .application-tab.active{color:#2459cf!important}
+html:root .application-workspace .context-status span{color:#61728a!important}
+html:root .application-workspace .context-status b{color:#087c5c!important;background:#edf9f2!important}
+html:root .accounting-page .kpi-title,html:root .accounting-page .kpi-value,
+html:root .accounting-page .kpi-sub{color:#fff!important}
+html:root .accounting-page .accounting-panel h3{color:#1d304b!important}
+html:root .accounting-page .accounting-table td{color:#354a65!important}
+html:root .accounting-page .repay-row,html:root .accounting-page .repay-row strong{color:#344965!important}
+html:root .chart-label,html:root .chart-legend,html:root .chart-bar span,
+html:root .kpi-title,html:root .kpi-sub,html:root .repay-row,
+html:root .summary-row,html:root .hint,html:root .note,html:root .tabletitle{color:#5d7089!important}
+html:root .kpi-value,html:root .repay-eff,html:root .eff,
+html:root .tabletitle strong{color:#203956!important}
+html:root .live-empty,html:root .fm-empty{background:#f7f9fc!important;color:#52647d!important;border-color:#dfe6ef!important}
+html:root table{font-size:12px!important}
+html:root th{font-size:11px!important}
+html:root td{font-size:12px!important}
+html:root button,html:root input,html:root select,html:root textarea{font-size:13px}
+html:root .application-workspace .summary-tab span{font-size:12px!important}
+html:root .application-workspace .summary-tab strong{font-size:18px!important}
+html:root .application-workspace .application-tab{font-size:13px!important}
+html:root .application-workspace .context-status span,
+html:root .application-workspace .context-status b{font-size:11px!important}
+html:root .eligibility-360 .el-head h3{font-size:13px!important}
+html:root .eligibility-360 .el-summary>div,
+html:root .eligibility-360 .el-summary b,
+html:root .eligibility-360 .el-factor-chart span,
+html:root .eligibility-360 .el-factor-chart b,
+html:root .eligibility-360 .el-offer div,
+html:root .eligibility-360 .el-offer b,
+html:root .eligibility-360 .el-two-col span,
+html:root .eligibility-360 .el-two-col b,
+html:root .eligibility-360 .el-risk span,
+html:root .eligibility-360 .el-risk b,
+html:root .eligibility-360 .el-docs div{font-size:12px!important}
+html:root .eligibility-360 .el-docs b,
+html:root .eligibility-360 .el-step small{font-size:11px!important}
+html:root .accounting-table,html:root .dc-customer-records table{font-size:12px!important}
+html:root .accounting-table th,html:root .dc-customer-records th{font-size:10px!important}
+html:root .accounting-table td,html:root .dc-customer-records td{font-size:12px!important}
+html:root .accounting-page .accounting-panel h3{font-size:14px!important}
+html:root .accounting-page .kpi-title,html:root .accounting-page .kpi-sub{font-size:12px!important}
+html:root .dc-drill-card,html:root .dcdeep-dialog,html:root .new-application-dialog,
+html:root .modal-content,html:root [role=dialog]{
+ background:#fff!important;color:#263a56!important;border-color:#dce4ef!important;
+ box-shadow:0 20px 60px rgba(28,46,74,.2)!important
+}
+html:root .dc-drill-head,html:root .dcdeep-head,html:root .new-application-header{
+ background:#f7f9fc!important;color:#243a58!important;border-color:#e0e7f0!important
+}
+html:root .dc-drill-head h2,html:root .dcdeep-head h2,
+html:root .new-application-header h2{color:#1f3552!important}
+html:root .dc-drill-body,html:root .dcdeep-body,html:root .new-application-content{
+ background:#fff!important;color:#293c55!important
+}
+html:root .dc-drill-meta>div,html:root .dcdeep-card,html:root .dcdeep-grid>div,
+html:root .live-grid>div{background:#f7f9fc!important;border-color:#dfe6ef!important;color:#293c55!important}
+@media(max-width:650px){
+ html:root .main{padding:14px!important}
+ html:root .content,html:root .settlement-page,html:root .collection-page{padding:14px!important}
+}
